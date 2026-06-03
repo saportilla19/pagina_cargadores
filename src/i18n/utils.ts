@@ -59,3 +59,16 @@ export function neutralPath(currentPath: string): string {
 }
 
 export const locales: Lang[] = ['en', 'es'];
+
+/** Unbased path to an article's generated cover/OG image. */
+export function ogImagePath(slug: string, lang: Lang): string {
+  return `/og/${slug}-${lang}.png`;
+}
+
+/** From a (possibly based + localized) internal href, derive the based <img> src for its cover. */
+export function coverSrcFromHref(href: string): string {
+  const p = stripBase(href).replace(/\/$/, '');
+  const lang: Lang = p.startsWith('/es/') || p === '/es' ? 'es' : 'en';
+  const slug = p.split('/').filter(Boolean).pop() || 'default';
+  return withBase(ogImagePath(slug, lang));
+}

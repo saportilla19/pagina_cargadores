@@ -6,7 +6,7 @@ import AdSlot from '@components/AdSlot.astro';
 import Faq from '@components/Faq.astro';
 import EmailOptin from '@components/EmailOptin.astro';
 import { site } from '@data/site';
-import { getLangFromUrl, useTranslations } from '@i18n/utils';
+import { getLangFromUrl, useTranslations, withBase, stripBase, ogImagePath } from '@i18n/utils';
 
 interface Props {
   title: string;
@@ -35,6 +35,14 @@ const {
   image, faqs = [], breadcrumbs, kicker, review,
 } = Astro.props as Props;
 
+const lang = getLangFromUrl(Astro.url);
+const origin = Astro.site ?? new URL(site.url);
+const pathNoBase = stripBase(Astro.url.pathname).replace(/\/$/, '');
+const slug = pathNoBase.split('/').filter(Boolean).pop() || 'default';
+const coverNoBase = image ?? ogImagePath(slug, lang);   // unbased; Seo will base+absolute it
+const coverSrc = withBase(coverNoBase);                 // for the on-page <img>
+const coverAbs = new URL(coverSrc, origin).href;        // absolute, for schema
+
 const articleSchema: Record<string, any> = {
   '@context': 'https://schema.org',
   '@type': review ? 'Review' : 'Article',
@@ -46,10 +54,10 @@ const articleSchema: Record<string, any> = {
   publisher: {
     '@type': 'Organization',
     name: site.name,
-    logo: { '@type': 'ImageObject', url: new URL('/logo.svg', site.url).href },
+    logo: { '@type': 'ImageObject', url: new URL(withBase('/logo.svg'), origin).href },
   },
-  image: image ? new URL(image, site.url).href : undefined,
-  mainEntityOfPage: new URL(Astro.url.pathname, site.url).href,
+  image: { '@type': 'ImageObject', url: coverAbs, width: 1200, height: 630 },
+  mainEntityOfPage: new URL(Astro.url.pathname, origin).href,
 };
 
 if (review) {
@@ -64,8 +72,7 @@ if (review) {
   };
 }
 
-const fmt = (d: Date) => d.toLocaleDateString(getLangFromUrl(Astro.url) === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-const lang = getLangFromUrl(Astro.url);
+const fmt = (d: Date) => d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const t = useTranslations(lang);
 const labels = lang === 'es'
   ? { verdict: 'Veredicto', pros: 'A favor', cons: 'En contra' }
@@ -74,7 +81,7 @@ const labels = lang === 'es'
 <BaseLayout
   title={title}
   description={description}
-  image={image}
+  image={coverNoBase}
   type="article"
   publishedTime={pubDate.toISOString()}
   modifiedTime={(updatedDate ?? pubDate).toISOString()}
@@ -82,7 +89,7 @@ const labels = lang === 'es'
 >
   <Breadcrumbs items={breadcrumbs} />
   <article class="container">
-    <header style="max-width:760px;margin:0 auto 1.5rem;">
+    <header style="max-width:860px;margin:0 auto 1.5rem;">
       {kicker && <span class="eyebrow">{kicker}</span>}
       <h1 style="margin:.3rem 0 .6rem;">{title}</h1>
       <p class="lead muted" style="font-size:1.15rem;">{description}</p>
@@ -93,6 +100,8 @@ const labels = lang === 'es'
         {updatedDate && (<><span>·</span><span>{t('common.updated')} {fmt(updatedDate)}</span></>)}
       </div>
     </header>
+
+    <img src={coverSrc} alt={title} width="1200" height="630" fetchpriority="high" decoding="async" class="article-hero" />
 
     <div style="max-width:760px;margin:0 auto;">
       <Disclosure />

@@ -33,7 +33,7 @@ const neutral = neutralPath(rawPath);
 const altEn = new URL(localizePath(neutral, 'en'), origin).href;
 const altEs = new URL(localizePath(neutral, 'es'), origin).href;
 
-const ogImage = new URL(withBase(image ?? '/og-default.svg'), origin).href;
+const ogImage = new URL(withBase(image ?? '/og-default.png'), origin).href;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
 

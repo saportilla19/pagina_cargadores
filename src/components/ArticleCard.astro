@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl } from '@i18n/utils';
+import { getLangFromUrl, coverSrcFromHref } from '@i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const locale = lang === 'es' ? 'es-ES' : 'en-US';
 
@@ -10,12 +10,15 @@ interface Props {
   kicker?: string;
   date?: Date;
   badge?: string;
+  image?: string;
 }
-const { href, title, description, kicker, date, badge } = Astro.props as Props;
-const initials = title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const { href, title, description, kicker, date, badge, image } = Astro.props as Props;
+const cover = image ?? coverSrcFromHref(href);
 ---
 <article class="card">
-  <a href={href} class="thumb" aria-hidden="true" tabindex="-1">{initials}</a>
+  <a href={href} class="thumb" aria-hidden="true" tabindex="-1">
+    <img src={cover} alt={title} width="1200" height="630" loading="lazy" decoding="async" />
+  </a>
   <div class="card-body">
     {kicker && <span class="kicker">{kicker}</span>}
     <h3><a href={href}>{title}</a></h3>
