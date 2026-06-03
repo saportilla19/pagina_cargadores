@@ -1,6 +1,6 @@
 ---
 import { site } from '@data/site';
-import { getLangFromUrl, alternatePath } from '@i18n/utils';
+import { getLangFromUrl, withBase, stripBase, neutralPath, localizePath } from '@i18n/utils';
 
 interface JsonLd { [key: string]: any; }
 interface Props {
@@ -22,23 +22,28 @@ const {
 } = Astro.props as Props;
 
 const lang = getLangFromUrl(Astro.url);
-const pathname = canonical ?? Astro.url.pathname;
-const canonicalURL = new URL(pathname, site.url).href;
-const ogImage = new URL(image ?? '/og-default.svg', site.url).href;
+const origin = Astro.site ?? new URL(site.url);
+
+// Current page path (with locale, with base applied exactly once).
+const rawPath = canonical ?? Astro.url.pathname;
+const canonicalURL = new URL(withBase(stripBase(rawPath)), origin).href;
+
+// Language-neutral path for building hreflang alternates.
+const neutral = neutralPath(rawPath);
+const altEn = new URL(localizePath(neutral, 'en'), origin).href;
+const altEs = new URL(localizePath(neutral, 'es'), origin).href;
+
+const ogImage = new URL(withBase(image ?? '/og-default.svg'), origin).href;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
-
-// hreflang alternates (EN at /, ES at /es/)
-const altEn = new URL(alternatePath(pathname, 'en'), site.url).href;
-const altEs = new URL(alternatePath(pathname, 'es'), site.url).href;
 
 const baseSchema: JsonLd[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: site.name,
-    url: site.url,
-    logo: new URL('/logo.svg', site.url).href,
+    url: origin.href,
+    logo: new URL(withBase('/logo.svg'), origin).href,
     description: site.description,
     sameAs: [site.social.youtube],
   },
@@ -46,13 +51,8 @@ const baseSchema: JsonLd[] = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: site.name,
-    url: site.url,
+    url: origin.href,
     inLanguage: ogLocale,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${site.url}/search?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
   },
 ];
 const allSchema = [...baseSchema, ...jsonLd];

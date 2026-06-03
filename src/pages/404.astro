@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import { withBase } from '@i18n/utils';
 ---
 <BaseLayout title="Page not found" description="The page you were looking for doesn't exist." noindex={true}>
   <section class="container text-center" style="padding:5rem 0;">
     <span class="eyebrow">404</span>
     <h1>This charger isn't plugged in.</h1>
-    <p class="muted">The page you were looking for doesn't exist or moved.</p>
+    <p class="muted">The page you were looking for doesn't exist or moved. · La página que buscas no existe.</p>
     <div class="flex" style="justify-content:center;margin-top:1.5rem;">
-      <a class="btn btn-primary" href="/">Back home</a>
-      <a class="btn btn-outline" href="/categories/best-chargers">Best chargers</a>
-      <a class="btn btn-outline" href="/blog">Blog</a>
+      <a class="btn btn-primary" href={withBase('/')}>Home</a>
+      <a class="btn btn-outline" href={withBase('/categories/best-chargers')}>Best chargers</a>
+      <a class="btn btn-outline" href={withBase('/es')}>Español</a>
     </div>
   </section>
 </BaseLayout>

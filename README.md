@@ -89,9 +89,25 @@ Edita `astro.config.mjs`:
 
 Después conecta tu proveedor de email (atributo `action` del formulario en `EmailOptin.astro` / `contact.astro`), añade GA4 + Search Console y una plataforma de consentimiento de cookies para la UE. Checklist de lanzamiento completo en [`docs/09-entrega-final.md`](docs/09-entrega-final.md).
 
-## 🌐 Despliegue
+## 🌐 Despliegue (publicación online)
 
-Es un sitio estático: puedes alojarlo donde quieras (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Se incluye un `netlify.toml`. La CI construye en cada push mediante GitHub Actions (`.github/workflows/ci.yml`).
+El sitio es estático, así que puedes publicarlo en minutos. Hay **dos rutas ya configuradas**:
+
+### Opción A — GitHub Pages (automática, sin cuentas externas) ✅
+Ya incluido en `.github/workflows/deploy.yml`. Cada push a `main` construye y publica el sitio.
+
+- **URL en vivo:** `https://saportilla19.github.io/pagina_cargadores/`
+- **Activación (una sola vez):** en GitHub → *Settings → Pages → Build and deployment → Source: «GitHub Actions»*. El workflow también intenta activarlo solo.
+- La build de Pages usa la variable `DEPLOY_TARGET=gh-pages`, que ajusta automáticamente el dominio y la **subruta** `/pagina_cargadores/` (los enlaces internos, `hreflang` y el sitemap se prefijan solos; en local y en dominio raíz no se prefija nada).
+
+### Opción B — Netlify / Cloudflare Pages / Vercel (dominio raíz)
+Sirve en la raíz (`*.netlify.app`, `*.pages.dev`, etc.), ideal para tu dominio propio.
+
+- **Netlify:** «Add new site → Import from Git», elige el repo. Build `npm run build`, publish `dist` (ya en `netlify.toml`). No pongas `DEPLOY_TARGET`.
+- **Cloudflare Pages:** «Create application → Pages → Connect to Git». Framework preset: *Astro*. Build `npm run build`, salida `dist`.
+- Cuando uses tu dominio, edita `astro.config.mjs` (rama no-Pages) y `src/data/site.ts` con tu dominio real.
+
+> Resumen: para tener YA una URL pública sin configurar cuentas, usa la **Opción A**. Para tu marca/dominio propio, la **Opción B**.
 
 ## 📚 Índice de documentación (`/docs`)
 
