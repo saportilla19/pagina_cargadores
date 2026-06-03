@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import { localizePath } from '@i18n/utils';
+
+const comparisons = (await getCollection('comparisons', ({ data }) => !data.draft && data.lang === 'es'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const slugOf = (id: string) => id.replace(/^es\//, '');
+---
+<BaseLayout
+  title="Comparativas de cargadores EV (cara a cara)"
+  description="Comparativas lado a lado de los cargadores domésticos más populares para que elijas el adecuado en minutos."
+>
+  <Breadcrumbs items={[{ label: 'Comparativas', href: '/comparisons' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Comparativas</span>
+    <h1>Comparativas de cargadores EV</h1>
+    <p class="lead">Marca contra marca, amperaje contra amperaje. Analizamos las diferencias que de verdad importan.</p>
+  </div>
+  <div class="container">
+    {comparisons.length === 0 ? (
+      <p class="muted">Pronto publicaremos comparativas.</p>
+    ) : (
+      <div class="grid grid-3">
+        {comparisons.map((c) => (
+          <ArticleCard href={localizePath(`/comparisons/${slugOf(c.id)}`, 'es')} title={c.data.title} description={c.data.description} kicker="Comparativa" date={c.data.pubDate} />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

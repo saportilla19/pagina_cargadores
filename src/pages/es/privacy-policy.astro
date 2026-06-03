@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+import { localizePath } from '@i18n/utils';
+---
+<BaseLayout title="Política de privacidad — VoltNest" description="Cómo recopila, usa y protege VoltNest tu información personal.">
+  <Breadcrumbs items={[{ label: 'Política de privacidad', href: '/privacy-policy' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Legal</span>
+    <h1>Política de privacidad</h1>
+    <p class="muted">Última actualización: junio de 2026</p>
+  </div>
+  <div class="container container-narrow prose">
+    <p>Esta Política de privacidad explica cómo {site.name} («nosotros») recopila, usa y comparte información cuando visitas {site.domain}.</p>
+    <h2>Información que recopilamos</h2>
+    <ul>
+      <li><strong>Información que nos facilitas:</strong> tu correo electrónico al suscribirte y los datos que envíes mediante el formulario de contacto.</li>
+      <li><strong>Recopilada automáticamente:</strong> datos de uso (páginas vistas, dispositivo, navegador, ubicación aproximada) mediante analítica y cookies.</li>
+    </ul>
+    <h2>Cómo usamos la información</h2>
+    <ul>
+      <li>Para operar, mantener y mejorar el sitio y su contenido.</li>
+      <li>Para enviar nuestra newsletter (solo si te suscribes); puedes darte de baja cuando quieras.</li>
+      <li>Para medir el tráfico y mostrar publicidad relevante.</li>
+    </ul>
+    <h2>Publicidad y terceros</h2>
+    <p>Usamos Google AdSense y proveedores de analítica. Proveedores externos, incluido Google, usan cookies para mostrar anuncios basados en visitas anteriores. Puedes desactivar la publicidad personalizada en la <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">configuración de anuncios de Google</a>.</p>
+    <h2>Enlaces de afiliados</h2>
+    <p>Algunos enlaces son de afiliados; consulta nuestro <a href={localizePath('/affiliate-disclosure', 'es')}>aviso de afiliados</a>. Las compras las procesa el comercio, no nosotros.</p>
+    <h2>Tus derechos (RGPD/CCPA)</h2>
+    <p>Según tu ubicación, puedes tener derecho a acceder, corregir, eliminar o restringir el uso de tus datos personales, y a oponerte a la «venta» o «compartición» de información personal. Contáctanos para ejercer estos derechos.</p>
+    <h2>Conservación y seguridad</h2>
+    <p>Conservamos los datos personales solo durante el tiempo necesario para los fines descritos y aplicamos medidas razonables para protegerlos.</p>
+    <h2>Contacto</h2>
+    <p>¿Dudas? Escribe a <a href="mailto:privacy@voltnest.com">privacy@voltnest.com</a>.</p>
+    <p class="muted"><em>Esta plantilla se ofrece por comodidad y no constituye asesoramiento legal. Consulta con un abogado para adaptarla a tu jurisdicción (RGPD, CCPA/CPRA, etc.).</em></p>
+  </div>
+</BaseLayout>

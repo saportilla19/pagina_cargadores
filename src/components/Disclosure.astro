@@ -1,6 +1,7 @@
 ---
-import { affiliateDisclosure } from '@data/site';
+import { getLangFromUrl, useTranslations } from '@i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 <div class="disclosure">
-  <strong>Affiliate disclosure:</strong> {affiliateDisclosure}
+  <strong>{t('disclosure.label')}</strong> {t('disclosure.text')}
 </div>

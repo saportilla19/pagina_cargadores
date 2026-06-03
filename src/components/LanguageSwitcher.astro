@@ -1,0 +1,25 @@
+---
+import { getLangFromUrl, alternatePath } from '@i18n/utils';
+import { languages } from '@i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const current = Astro.url.pathname;
+---
+<div class="lang-switch" role="group" aria-label="Language">
+  {(['en', 'es'] as const).map((code) => (
+    <a
+      href={alternatePath(current, code)}
+      class={`lang-opt ${code === lang ? 'active' : ''}`}
+      hreflang={code}
+      aria-current={code === lang ? 'true' : undefined}
+    >{code.toUpperCase()}</a>
+  ))}
+  <span class="sr-only">{languages[lang]}</span>
+</div>
+<style>
+  .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--c-line); border-radius: 999px; overflow: hidden; }
+  .lang-opt { padding: .3em .7em; font-size: .82rem; font-weight: 700; color: var(--c-ink-soft); text-decoration: none; line-height: 1; }
+  .lang-opt:hover { color: var(--c-brand); text-decoration: none; }
+  .lang-opt.active { background: var(--c-brand); color: #fff; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

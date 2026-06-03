@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+import { localizePath } from '@i18n/utils';
+---
+<BaseLayout title="Aviso de afiliados — VoltNest" description="El aviso de afiliados completo de VoltNest, incluida nuestra participación en el Programa de Afiliados de Amazon y otras redes.">
+  <Breadcrumbs items={[{ label: 'Aviso de afiliados', href: '/affiliate-disclosure' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Legal</span>
+    <h1>Aviso de afiliados</h1>
+    <p class="muted">Última actualización: junio de 2026</p>
+  </div>
+  <div class="container container-narrow prose">
+    <p>{site.name} es una publicación financiada por sus lectores. Para mantener nuestro contenido gratuito, participamos en programas de publicidad de afiliados, lo que significa que podemos ganar una comisión cuando haces clic en un enlace y realizas una compra, <strong>sin coste adicional para ti</strong>.</p>
+    <h2>Amazon Afiliados</h2>
+    <p>{site.name} participa en el Programa de Afiliados de Amazon Services LLC, un programa de publicidad para afiliados diseñado para ofrecer a los sitios un medio para obtener comisiones por publicidad enlazando a Amazon. Como Afiliado de Amazon, ganamos por las compras que cumplen los requisitos.</p>
+    <h2>Otros socios afiliados</h2>
+    <p>También colaboramos con fabricantes y redes como Impact, CJ Affiliate, ShareASale y programas de marca directos (por ejemplo, fabricantes de cargadores y servicios de instalación). Cuando estos enlaces dan lugar a una venta o a un lead cualificado, podemos recibir una compensación.</p>
+    <h2>Nuestra promesa</h2>
+    <p>Las relaciones de afiliación nunca determinan nuestros rankings ni nuestras opiniones. Recomendamos productos según pruebas e investigación, y con frecuencia recomendamos opciones más baratas o sin afiliación cuando son la mejor elección. Lee nuestra <a href={localizePath('/editorial-policy', 'es')}>política editorial</a>.</p>
+    <h2>Dudas</h2>
+    <p>Si algo no queda claro, <a href={localizePath('/contact', 'es')}>contáctanos</a>.</p>
+    <p class="muted"><em>Esta página es una plantilla general y no constituye asesoramiento legal. Consulta con un abogado para garantizar el cumplimiento de la FTC y de tu normativa local.</em></p>
+  </div>
+</BaseLayout>

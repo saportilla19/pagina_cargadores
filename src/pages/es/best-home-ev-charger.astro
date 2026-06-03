@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Disclosure from '@components/Disclosure.astro';
+import ChargerTable from '@components/ChargerTable.astro';
+import AdSlot from '@components/AdSlot.astro';
+import Faq from '@components/Faq.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+import { products } from '@data/products';
+import { site } from '@data/site';
+import { localizePath } from '@i18n/utils';
+
+const top3 = products.slice(0, 3);
+const labelEs: Record<string, string> = {
+  'emporia-level2': 'La mayoría de propietarios con presupuesto ajustado',
+  'wallbox-pulsar-plus': 'Hogares con varios coches eléctricos',
+  'chargepoint-home-flex': 'Usuarios avanzados de hogar inteligente',
+};
+const faqs = [
+  { q: '¿Qué amperaje necesito en un cargador doméstico?', a: 'Para la mayoría de coches eléctricos, un cargador de Nivel 2 de 40–48A (9,6–11,5 kW) es el punto óptimo. Carga por completo durante la noche y se ajusta al cargador de a bordo de casi todos los EV de 2024–2026. Subir de ahí solo ayuda si tu coche y tu cuadro lo admiten.' },
+  { q: '¿Fijo (hardwired) o enchufable (NEMA 14-50)?', a: 'El enchufable es más fácil de mover y mantener; el fijo es obligatorio en exteriores en algunas zonas y para unidades de más de 48A. Ambos son seguros si los instala un electricista colegiado en un circuito bien dimensionado.' },
+  { q: '¿Necesito permiso para instalar un cargador de Nivel 2?', a: 'En la mayoría de las jurisdicciones de EE. UU., sí: un circuito de 240V requiere permiso e inspección. Normalmente lo gestiona tu electricista.' },
+  { q: '¿Puedo desgravarme el cargador en casa?', a: 'El crédito fiscal federal (30% hasta 1.000 $ para particulares en zonas elegibles) se prorrogó para 2026. Muchos estados y compañías eléctricas añaden sus propias ayudas.' },
+];
+const itemListSchema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  inLanguage: 'es-ES',
+  itemListElement: top3.map((p, i) => ({
+    '@type': 'ListItem', position: i + 1, name: p.name,
+    url: new URL('/es/best-home-ev-charger', site.url).href,
+  })),
+}];
+---
+<BaseLayout
+  title="Mejor cargador EV para casa 2026 (probados y clasificados)"
+  description="Los mejores cargadores domésticos para coche eléctrico en 2026, probados y clasificados. Compara amperaje, funciones inteligentes, coste de instalación y precio."
+  jsonLd={itemListSchema}
+>
+  <Breadcrumbs items={[{ label: 'Mejor cargador EV para casa', href: '/best-home-ev-charger' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Actualizado en junio de 2026 · Revisado por un electricista colegiado</span>
+    <h1>Los mejores cargadores EV para casa de 2026</h1>
+    <p class="lead">Compramos, instalamos y convivimos con los cargadores de Nivel 2 más populares. Estos son los que merecen tu dinero, y los que conviene evitar.</p>
+  </div>
+  <div class="container" style="max-width:860px;"><Disclosure /></div>
+
+  <section class="container">
+    <ChargerTable />
+  </section>
+
+  <AdSlot label="Publicidad" />
+
+  <section class="container" style="max-width:860px;">
+    <h2>Nuestras 3 mejores opciones en detalle</h2>
+    {top3.map((p, i) => (
+      <div class="card" style="margin-bottom:1.4rem;">
+        <div class="card-body">
+          <span class="kicker">#{i + 1} · {i === 0 ? 'Mejor en general' : i === 1 ? 'Mejor premium' : 'Mejor para hogar inteligente'}</span>
+          <h3 style="margin:.2rem 0;">{p.name}</h3>
+          <p><span class="stars">{'★'.repeat(Math.round(p.rating))}</span> <strong>{p.rating.toFixed(1)}/5</strong> · {p.amps}A · {p.connector} · ~${p.price}</p>
+          <p class="muted">{labelEs[p.id] ?? p.bestFor}.</p>
+          <a class="btn btn-primary" href={p.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">Ver precio en Amazon →</a>
+        </div>
+      </div>
+    ))}
+
+    <h2>Cómo probamos</h2>
+    <p>Cada cargador se instala en un circuito dedicado de 240V y se usa a diario durante al menos dos semanas con varios vehículos. Medimos la velocidad de carga real, la fiabilidad de la app, la calidad de fabricación, la flexibilidad del cable en frío y las certificaciones de seguridad (UL/ETL). Nunca puntuamos un cargador solo por su ficha técnica.</p>
+
+    <h2>Cómo elegir</h2>
+    <ul>
+      <li><strong>Amperaje:</strong> ajústalo al cargador de a bordo de tu coche; normalmente 40–48A es lo ideal.</li>
+      <li><strong>Conector:</strong> J1772 para la mayoría de EV no Tesla hoy; NACS se está convirtiendo en estándar en 2025–2026. <a href={localizePath('/categories/adapters-connectors', 'es')}>Ver adaptadores →</a></li>
+      <li><strong>Inteligente vs básico:</strong> los cargadores inteligentes permiten programar la carga en horas valle y seguir el consumo.</li>
+      <li><strong>Tipo de instalación:</strong> enchufable para flexibilidad, fijo para exteriores/alto amperaje. <a href={localizePath('/categories/installation', 'es')}>Costes de instalación →</a></li>
+    </ul>
+  </section>
+
+  <Faq faqs={faqs} />
+  <EmailOptin />
+</BaseLayout>

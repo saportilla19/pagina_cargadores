@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+---
+<BaseLayout title="Contacto — VoltNest" description="Ponte en contacto con el equipo de VoltNest para consultas editoriales, correcciones, colaboraciones y publicidad.">
+  <Breadcrumbs items={[{ label: 'Contacto', href: '/contact' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Contacto</span>
+    <h1>Ponte en contacto</h1>
+    <p class="lead">¿Preguntas, correcciones o ideas de colaboración? Lo leemos todo.</p>
+  </div>
+  <div class="container container-narrow">
+    <form action="#" method="post" class="card" style="padding:1.6rem;" onsubmit="this.querySelector('button').textContent='¡Gracias! Te responderemos pronto.';return false;">
+      <div style="display:grid;gap:1rem;">
+        <label>Nombre<input required type="text" name="name" style="width:100%;padding:.7rem;border:1px solid var(--c-line);border-radius:9px;" /></label>
+        <label>Email<input required type="email" name="email" style="width:100%;padding:.7rem;border:1px solid var(--c-line);border-radius:9px;" /></label>
+        <label>Tema
+          <select name="topic" style="width:100%;padding:.7rem;border:1px solid var(--c-line);border-radius:9px;">
+            <option>Consulta editorial</option>
+            <option>Corrección / precisión</option>
+            <option>Colaboración / publicidad</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>Mensaje<textarea required name="message" rows="5" style="width:100%;padding:.7rem;border:1px solid var(--c-line);border-radius:9px;"></textarea></label>
+        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+      </div>
+    </form>
+    <p class="muted" style="margin-top:1rem;">¿Prefieres el correo? Escríbenos a <a href="mailto:hello@voltnest.com">hello@voltnest.com</a>. Para publicidad, solicita nuestro media kit.</p>
+  </div>
+</BaseLayout>

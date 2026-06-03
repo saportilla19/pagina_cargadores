@@ -1,4 +1,8 @@
 ---
+import { getLangFromUrl } from '@i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const locale = lang === 'es' ? 'es-ES' : 'en-US';
+
 interface Props {
   href: string;
   title: string;
@@ -18,7 +22,7 @@ const initials = title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperC
     {description && <p>{description}</p>}
     <div class="meta">
       {badge && <span class="badge">{badge}</span>}
-      {date && <span> {date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>}
+      {date && <span> {date.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })}</span>}
     </div>
   </div>
 </article>

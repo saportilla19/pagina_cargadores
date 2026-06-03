@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import { localizePath } from '@i18n/utils';
+
+const reviews = (await getCollection('reviews', ({ data }) => !data.draft && data.lang === 'es'))
+  .sort((a, b) => b.data.rating - a.data.rating);
+const slugOf = (id: string) => id.replace(/^es\//, '');
+---
+<BaseLayout
+  title="Análisis de cargadores EV para casa (probados)"
+  description="Análisis prácticos de cargadores domésticos de Nivel 2. Notas reales de instalación, pruebas de la app, calidad de fabricación, ventajas, inconvenientes y veredicto."
+>
+  <Breadcrumbs items={[{ label: 'Análisis', href: '/reviews' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Análisis</span>
+    <h1>Análisis de cargadores EV para casa</h1>
+    <p class="lead">Instalamos y convivimos con cada cargador antes de puntuarlo. Ninguno recibe nota solo por su ficha técnica.</p>
+  </div>
+  <div class="container">
+    {reviews.length === 0 ? (
+      <p class="muted">Pronto publicaremos análisis.</p>
+    ) : (
+      <div class="grid grid-3">
+        {reviews.map((r) => (
+          <ArticleCard
+            href={localizePath(`/reviews/${slugOf(r.id)}`, 'es')}
+            title={r.data.title}
+            description={r.data.description}
+            kicker={`${r.data.brand} · ${r.data.rating.toFixed(1)}★`}
+            date={r.data.pubDate}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

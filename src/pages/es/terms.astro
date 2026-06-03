@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+import { localizePath } from '@i18n/utils';
+---
+<BaseLayout title="Términos y condiciones — VoltNest" description="Los términos y condiciones que rigen el uso de VoltNest.">
+  <Breadcrumbs items={[{ label: 'Términos y condiciones', href: '/terms' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Legal</span>
+    <h1>Términos y condiciones</h1>
+    <p class="muted">Última actualización: junio de 2026</p>
+  </div>
+  <div class="container container-narrow prose">
+    <p>Al acceder a {site.domain} aceptas estos Términos. Si no estás de acuerdo, no uses el sitio.</p>
+    <h2>Uso del contenido</h2>
+    <p>El contenido se ofrece solo con fines informativos generales. Puedes compartir enlaces a nuestras páginas, pero no republicar nuestro contenido sin permiso.</p>
+    <h2>No es asesoramiento profesional</h2>
+    <p>La información de {site.name}, incluida la orientación sobre electricidad e instalación, es educativa y no sustituye el consejo de un electricista colegiado o profesional. Sigue siempre la normativa local y contrata a profesionales cualificados para la instalación. No nos hacemos responsables de los daños derivados de confiar en nuestro contenido.</p>
+    <h2>Enlaces de afiliados y terceros</h2>
+    <p>Enlazamos a comercios externos y podemos ganar comisiones (consulta nuestro <a href={localizePath('/affiliate-disclosure', 'es')}>aviso de afiliados</a>). No somos responsables de los sitios, productos, precios o disponibilidad de terceros.</p>
+    <h2>Limitación de responsabilidad</h2>
+    <p>El sitio se ofrece «tal cual», sin garantías de ningún tipo. En la máxima medida permitida por la ley, declinamos toda responsabilidad por daños indirectos o derivados.</p>
+    <h2>Cambios</h2>
+    <p>Podemos actualizar estos Términos de vez en cuando. El uso continuado tras los cambios implica su aceptación.</p>
+    <h2>Contacto</h2>
+    <p>¿Dudas? Escribe a <a href="mailto:hello@voltnest.com">hello@voltnest.com</a>.</p>
+    <p class="muted"><em>Esta plantilla no constituye asesoramiento legal. Consulta con un abogado para adaptarla a tu jurisdicción.</em></p>
+  </div>
+</BaseLayout>

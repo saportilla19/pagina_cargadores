@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+---
+<BaseLayout title="Política de cookies — VoltNest" description="Cómo usa VoltNest las cookies y tecnologías similares, y cómo puedes controlarlas.">
+  <Breadcrumbs items={[{ label: 'Política de cookies', href: '/cookie-policy' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Legal</span>
+    <h1>Política de cookies</h1>
+    <p class="muted">Última actualización: junio de 2026</p>
+  </div>
+  <div class="container container-narrow prose">
+    <p>{site.name} utiliza cookies y tecnologías similares para que el sitio funcione, entender cómo se usa y mostrar publicidad.</p>
+    <h2>Tipos de cookies que usamos</h2>
+    <ul>
+      <li><strong>Esenciales:</strong> necesarias para el funcionamiento básico del sitio.</li>
+      <li><strong>Analíticas:</strong> nos ayudan a entender el tráfico y mejorar el contenido (p. ej. Google Analytics).</li>
+      <li><strong>Publicitarias:</strong> usadas por Google AdSense y socios para mostrar y medir anuncios, incluida la publicidad personalizada cuando se permite.</li>
+    </ul>
+    <h2>Gestionar las cookies</h2>
+    <p>Puedes controlar o eliminar las cookies en la configuración de tu navegador y desactivar la publicidad personalizada en la <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">configuración de anuncios de Google</a> o en <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. Para visitantes del EEE/Reino Unido, mostramos un banner de consentimiento para aceptar o rechazar las cookies no esenciales.</p>
+    <h2>Contacto</h2>
+    <p>¿Dudas sobre las cookies? Escribe a <a href="mailto:privacy@voltnest.com">privacy@voltnest.com</a>.</p>
+    <p class="muted"><em>Esta plantilla no constituye asesoramiento legal. Para el cumplimiento en el EEE/Reino Unido, implementa una plataforma de gestión de consentimiento (CMP) compatible con el Consent Mode v2 de Google.</em></p>
+  </div>
+</BaseLayout>

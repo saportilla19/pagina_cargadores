@@ -1,9 +1,17 @@
 ---
 import { site } from '@data/site';
+import { getLangFromUrl, useTranslations, localizePath } from '@i18n/utils';
+
 interface Crumb { label: string; href?: string; }
 interface Props { items: Crumb[]; }
 const { items } = Astro.props as Props;
-const all = [{ label: 'Home', href: '/' }, ...items];
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+// Localize incoming hrefs (callers pass canonical English paths like '/blog').
+const localizedItems = items.map((c) => ({ ...c, href: c.href ? localizePath(c.href, lang) : undefined }));
+const all = [{ label: t('common.home'), href: localizePath('/', lang) }, ...localizedItems];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

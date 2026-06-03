@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { localizePath } from '@i18n/utils';
+---
+<BaseLayout title="Quiénes somos — VoltNest" description="VoltNest es una guía independiente y financiada por sus lectores sobre la carga de coches eléctricos en casa, escrita por electricistas colegiados y conductores diarios de EV.">
+  <Breadcrumbs items={[{ label: 'Quiénes somos', href: '/about' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Quiénes somos</span>
+    <h1>Por qué existe VoltNest</h1>
+  </div>
+  <div class="container container-narrow prose">
+    <p>Comprar tu primer cargador doméstico es confuso. Los consejos que hay en internet son o una lista superficial de especificaciones o un discurso de venta de una marca. Creamos VoltNest para ser el recurso que nos habría gustado tener cuando cargamos nuestro primer coche eléctrico en el garaje.</p>
+    <h2>Quiénes somos</h2>
+    <p>VoltNest está dirigido por un pequeño equipo de electricistas colegiados y propietarios de EV de toda la vida. Instalamos cargadores para ganarnos la vida y conducimos eléctrico cada día, así que nuestras recomendaciones salen de garajes reales, no de notas de prensa.</p>
+    <h2>Cómo ganamos dinero</h2>
+    <p>VoltNest se financia con sus lectores. Si compras a través de nuestros enlaces, podemos ganar una comisión sin coste adicional para ti. También mostramos publicidad. Nada de esto afecta a nuestros rankings: las marcas no pueden pagar por una mejor puntuación y a menudo recomendamos productos más baratos cuando ganan. Lee nuestra <a href={localizePath('/editorial-policy', 'es')}>política editorial</a> y nuestro <a href={localizePath('/affiliate-disclosure', 'es')}>aviso de afiliados</a>.</p>
+    <h2>Nuestro compromiso con la precisión</h2>
+    <p>Cada guía de compra la revisa un electricista colegiado, lleva fecha y se actualiza cuando cambian los productos, precios, normativas o incentivos. ¿Has encontrado un error? <a href={localizePath('/contact', 'es')}>Avísanos</a> y lo corregiremos enseguida.</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { useTranslations } from '@i18n/utils';
+
+const t = useTranslations('es');
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft && data.lang === 'es');
+  return posts.map((entry) => ({ params: { slug: entry.id.replace(/^es\//, '') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  pubDate={d.pubDate}
+  updatedDate={d.updatedDate}
+  author={d.author}
+  image={d.image}
+  keyword={d.keyword}
+  faqs={d.faqs}
+  kicker={t('label.article')}
+  breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: d.title }]}
+>
+  <Content />
+</ArticleLayout>

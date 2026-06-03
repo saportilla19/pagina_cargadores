@@ -1,28 +1,35 @@
 ---
-import { site, nav } from '@data/site';
+import { site } from '@data/site';
+import { navKeys } from '@i18n/ui';
+import { getLangFromUrl, useTranslations, localizePath } from '@i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="brand" aria-label={`${site.name} home`}>
+    <a href={localizePath('/', lang)} class="brand" aria-label={`${site.name} home`}>
       <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0a7d4d"/>
         <path d="M17.5 6 9 18h5l-1.5 8 9-13h-5l1-7z" fill="#ffb000"/>
       </svg>
       <span>{site.name}</span>
     </a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" id="navToggle">☰</button>
+    <button class="nav-toggle" aria-label={t('common.menu')} aria-expanded="false" id="navToggle">☰</button>
     <ul class="nav-links" id="navLinks">
-      {nav.map((item) => (
-        <li><a href={item.href}>{item.label}</a></li>
+      {navKeys.map((item) => (
+        <li><a href={localizePath(item.href, lang)}>{t(item.key as any)}</a></li>
       ))}
+      <li class="nav-lang"><LanguageSwitcher /></li>
     </ul>
   </div>
 </header>
 <script>
-  const t = document.getElementById('navToggle');
+  const tg = document.getElementById('navToggle');
   const l = document.getElementById('navLinks');
-  t?.addEventListener('click', () => {
+  tg?.addEventListener('click', () => {
     const open = l?.classList.toggle('open');
-    t.setAttribute('aria-expanded', String(!!open));
+    tg.setAttribute('aria-expanded', String(!!open));
   });
 </script>

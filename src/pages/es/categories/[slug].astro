@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import ChargerTable from '@components/ChargerTable.astro';
+import AdSlot from '@components/AdSlot.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+import { categories, localizedCategory } from '@data/categories';
+import { getCollection } from 'astro:content';
+import { localizePath, useTranslations } from '@i18n/utils';
+
+const t = useTranslations('es');
+const slugOf = (id: string) => id.replace(/^es\//, '');
+
+export async function getStaticPaths() {
+  const blog = await getCollection('blog', ({ data }) => !data.draft && data.lang === 'es');
+  const guides = await getCollection('guides', ({ data }) => !data.draft && data.lang === 'es');
+  const reviews = await getCollection('reviews', ({ data }) => !data.draft && data.lang === 'es');
+  const comparisons = await getCollection('comparisons', ({ data }) => !data.draft && data.lang === 'es');
+
+  const strip = (id: string) => id.replace(/^es\//, '');
+  const all = [
+    ...blog.map((e) => ({ ...e, _type: 'blog' })),
+    ...guides.map((e) => ({ ...e, _type: 'guides' })),
+    ...reviews.map((e) => ({ ...e, _type: 'reviews' })),
+    ...comparisons.map((e) => ({ ...e, _type: 'comparisons' })),
+  ];
+
+  return categories.map((cat) => ({
+    params: { slug: cat.slug },
+    props: {
+      cat,
+      items: all
+        .filter((e) => (e.data as any).cluster === cat.slug)
+        .map((e) => ({
+          href: `/es/${e._type}/${strip(e.id)}`,
+          title: e.data.title,
+          description: e.data.description,
+          date: e.data.pubDate,
+          kicker: e._type === 'reviews' ? 'Análisis' : e._type === 'guides' ? 'Guía' : e._type === 'comparisons' ? 'Comparativa' : 'Artículo',
+        })),
+    },
+  }));
+}
+
+const { cat: cat0, items } = Astro.props;
+const cat = localizedCategory(cat0, 'es');
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: cat.title,
+  description: cat.description,
+  inLanguage: 'es-ES',
+}];
+---
+<BaseLayout title={`${cat.title} — VoltNest`} description={cat.description} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: 'Categorías', href: '/categories' }, { label: cat.title }]} />
+  <div class="container page-head">
+    <span class="eyebrow">{cat.icon} Sección</span>
+    <h1>{cat.title}</h1>
+    <p class="lead">{cat.description}</p>
+  </div>
+
+  {cat.slug === 'best-chargers' && (
+    <section class="container section">
+      <h2 class="mt-0">Nuestras mejores opciones ahora mismo</h2>
+      <ChargerTable />
+    </section>
+  )}
+
+  <div class="container">
+    {items.length === 0 ? (
+      <p class="muted">Estamos publicando guías para este tema según el calendario editorial. Suscríbete abajo para enterarte.</p>
+    ) : (
+      <div class="grid grid-3">
+        {items.map((it) => (
+          <ArticleCard href={it.href} title={it.title} description={it.description} kicker={it.kicker} date={it.date} />
+        ))}
+      </div>
+    )}
+    <AdSlot label={t('common.ad')} />
+  </div>
+
+  <EmailOptin />
+</BaseLayout>

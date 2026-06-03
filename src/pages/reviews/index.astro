@@ -4,7 +4,7 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 import ArticleCard from '@components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
 
-const reviews = (await getCollection('reviews', ({ data }) => !data.draft))
+const reviews = (await getCollection('reviews', ({ data }) => !data.draft && data.lang === 'en'))
   .sort((a, b) => b.data.rating - a.data.rating);
 ---
 <BaseLayout

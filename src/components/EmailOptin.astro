@@ -1,19 +1,20 @@
 ---
+import { getLangFromUrl, useTranslations } from '@i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+
 interface Props { title?: string; text?: string; }
-const {
-  title = 'Get the Home EV Charging Cheat Sheet (free)',
-  text = 'Join 12,000+ EV owners. One email: charger picks by car model, install cost ranges, and the current federal + state incentives. No spam.',
-} = Astro.props as Props;
+const { title = t('optin.title'), text = t('optin.text') } = Astro.props as Props;
+const sent = t('optin.sent');
 ---
 <section class="container" style="margin:3rem auto;">
   <div class="optin">
     <h3>{title}</h3>
     <p>{text}</p>
     <!-- Connect to your ESP (ConvertKit/MailerLite/Beehiiv). Replace action URL. -->
-    <form action="#" method="post" onsubmit="this.querySelector('button').textContent='Check your inbox!';return false;">
-      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
-      <button class="btn btn-accent" type="submit">Send me the guide</button>
+    <form action="#" method="post" data-sent={sent} onsubmit="this.querySelector('button').textContent=this.dataset.sent;return false;">
+      <input type="email" name="email" placeholder={t('optin.placeholder')} required aria-label="Email" />
+      <button class="btn btn-accent" type="submit">{t('optin.button')}</button>
     </form>
-    <p style="font-size:.78rem;margin-top:.8rem;opacity:.85;">We respect your privacy. Unsubscribe anytime.</p>
+    <p style="font-size:.78rem;margin-top:.8rem;opacity:.85;">{t('optin.privacy')}</p>
   </div>
 </section>

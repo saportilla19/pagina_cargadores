@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+import { localizePath } from '@i18n/utils';
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft && data.lang === 'es'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const slugOf = (id: string) => id.replace(/^es\//, '');
+---
+<BaseLayout
+  title="Guías de compra de carga EV en casa"
+  description="Guías paso a paso: elegir amperaje, fijo vs enchufable, instalación, permisos y cómo sacar el máximo partido a tu cargador doméstico."
+>
+  <Breadcrumbs items={[{ label: 'Guías de compra', href: '/guides' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Guías de compra</span>
+    <h1>Guías de compra</h1>
+    <p class="lead">Todo lo que necesitas para elegir, instalar y optimizar tu instalación de carga en casa con confianza.</p>
+  </div>
+  <div class="container">
+    {guides.length === 0 ? (
+      <p class="muted">Pronto publicaremos guías.</p>
+    ) : (
+      <div class="grid grid-3">
+        {guides.map((g) => (
+          <ArticleCard href={localizePath(`/guides/${slugOf(g.id)}`, 'es')} title={g.data.title} description={g.data.description} kicker="Guía" date={g.data.pubDate} />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

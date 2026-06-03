@@ -1,0 +1,122 @@
+---
+import ChargerTable from '@components/ChargerTable.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import AdSlot from '@components/AdSlot.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+import { categories, localizedCategory } from '@data/categories';
+import { getCollection } from 'astro:content';
+import { getLangFromUrl, useTranslations, localizePath } from '@i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const slugOf = (id: string) => id.replace(/^es\//, '');
+
+const blog = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const guides = (await getCollection('guides', ({ data }) => !data.draft && data.lang === lang)).slice(0, 3);
+---
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">{t('hero.eyebrow')}</span>
+    <h1>{t('hero.h1')}</h1>
+    <p>{t('hero.p')}</p>
+    <div class="hero-cta">
+      <a class="btn btn-accent" href={localizePath('/categories/best-chargers', lang)}>{t('hero.cta1')} →</a>
+      <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3);" href={localizePath('/tools/charging-cost-calculator', lang)}>{t('hero.cta2')}</a>
+    </div>
+    <div class="trust-row">
+      <span><b>50+</b> {t('hero.trust1')}</span>
+      <span><b>300+</b> {t('hero.trust2')}</span>
+      <span><b>50</b> {t('hero.trust3')}</span>
+      <span><b>{lang === 'es' ? '✔' : 'Licensed'}</b> {t('hero.trust4')}</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOP PICKS TABLE -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t('home.rankEyebrow')}</span>
+      <h2>{t('home.rankH2')}</h2>
+      <p>{t('home.rankP')}</p>
+    </div>
+    <ChargerTable limit={6} />
+    <p class="text-center"><a class="btn btn-outline" href={localizePath('/categories/best-chargers', lang)}>{t('common.readGuide')} →</a></p>
+  </div>
+</section>
+
+<AdSlot label={t('common.ad')} />
+
+<!-- CATEGORIES / SILO -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{t('home.browseEyebrow')}</span>
+      <h2>{t('home.browseH2')}</h2>
+      <p>{t('home.browseP')}</p>
+    </div>
+    <div class="grid grid-3">
+      {categories.map((c0) => {
+        const c = localizedCategory(c0, lang);
+        return (
+          <a class="card" href={localizePath(`/categories/${c.slug}`, lang)} style="text-decoration:none;">
+            <div class="card-body">
+              <span style="font-size:2rem;">{c.icon}</span>
+              <h3 style="margin:.3rem 0 0;">{c.title}</h3>
+              <p>{c.description}</p>
+              <span class="meta" style="color:var(--c-brand);font-weight:600;">{t('common.explore')} →</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS TEASER -->
+<section class="section">
+  <div class="container">
+    <div class="card" style="background:linear-gradient(135deg,#e8f6ef,#e6efff);border:0;">
+      <div class="card-body" style="padding:2.4rem;">
+        <span class="eyebrow">{t('home.toolsEyebrow')}</span>
+        <h2 class="mt-0" style="border:0;">{t('home.toolsH2')}</h2>
+        <p class="muted" style="max-width:60ch;">{t('home.toolsP')}</p>
+        <a class="btn btn-primary" href={localizePath('/tools/charging-cost-calculator', lang)}>{t('home.toolsCta')} →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST GUIDES -->
+{guides.length > 0 && (
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">{t('home.guidesEyebrow')}</span><h2>{t('home.guidesH2')}</h2></div>
+      <div class="grid grid-3">
+        {guides.map((g) => (
+          <ArticleCard href={localizePath(`/guides/${slugOf(g.id)}`, lang)} title={g.data.title} description={g.data.description} kicker={t('label.guide')} date={g.data.pubDate} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- LATEST BLOG -->
+{blog.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">{t('home.blogEyebrow')}</span><h2>{t('home.blogH2')}</h2></div>
+      <div class="grid grid-3">
+        {blog.map((b) => (
+          <ArticleCard href={localizePath(`/blog/${slugOf(b.id)}`, lang)} title={b.data.title} description={b.data.description} kicker={t('label.article')} date={b.data.pubDate} />
+        ))}
+      </div>
+      <p class="text-center" style="margin-top:1.5rem;"><a class="btn btn-outline" href={localizePath('/blog', lang)}>{t('common.viewAll')} →</a></p>
+    </div>
+  </section>
+)}
+
+<EmailOptin />

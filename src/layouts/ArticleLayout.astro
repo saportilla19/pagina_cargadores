@@ -6,6 +6,7 @@ import AdSlot from '@components/AdSlot.astro';
 import Faq from '@components/Faq.astro';
 import EmailOptin from '@components/EmailOptin.astro';
 import { site } from '@data/site';
+import { getLangFromUrl, useTranslations } from '@i18n/utils';
 
 interface Props {
   title: string;
@@ -63,7 +64,12 @@ if (review) {
   };
 }
 
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const fmt = (d: Date) => d.toLocaleDateString(getLangFromUrl(Astro.url) === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const labels = lang === 'es'
+  ? { verdict: 'Veredicto', pros: 'A favor', cons: 'En contra' }
+  : { verdict: 'Verdict', pros: 'Pros', cons: 'Cons' };
 ---
 <BaseLayout
   title={title}
@@ -81,10 +87,10 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
       <h1 style="margin:.3rem 0 .6rem;">{title}</h1>
       <p class="lead muted" style="font-size:1.15rem;">{description}</p>
       <div class="flex" style="font-size:.86rem;color:var(--c-ink-soft);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);padding:.7rem 0;margin-top:1rem;">
-        <span>By <strong>{author}</strong></span>
+        <span>{t('common.by')} <strong>{author}</strong></span>
         <span>·</span>
-        <span>Published {fmt(pubDate)}</span>
-        {updatedDate && (<><span>·</span><span>Updated {fmt(updatedDate)}</span></>)}
+        <span>{t('common.published')} {fmt(pubDate)}</span>
+        {updatedDate && (<><span>·</span><span>{t('common.updated')} {fmt(updatedDate)}</span></>)}
       </div>
     </header>
 
@@ -95,21 +101,21 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
     {review && (
       <aside style="max-width:760px;margin:0 auto 1.5rem;" class="card">
         <div class="card-body">
-          <span class="kicker">Verdict · {review.brand}</span>
+          <span class="kicker">{labels.verdict} · {review.brand}</span>
           <h2 class="mt-0" style="margin:0;border:0;padding:0;">{review.productName}</h2>
           <p><span class="stars">{'★'.repeat(Math.round(review.rating))}{'☆'.repeat(5 - Math.round(review.rating))}</span> <strong>{review.rating.toFixed(1)}/5</strong> {review.price && <span class="muted">· ~${review.price}</span>}</p>
           <div class="grid grid-2">
             <div>
-              <strong style="color:var(--c-brand);">Pros</strong>
+              <strong style="color:var(--c-brand);">{labels.pros}</strong>
               <ul>{(review.pros ?? []).map((p) => <li>{p}</li>)}</ul>
             </div>
             <div>
-              <strong style="color:var(--c-danger);">Cons</strong>
+              <strong style="color:var(--c-danger);">{labels.cons}</strong>
               <ul>{(review.cons ?? []).map((c) => <li>{c}</li>)}</ul>
             </div>
           </div>
           {review.affiliateUrl && (
-            <a class="btn btn-primary" href={review.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">Check price →</a>
+            <a class="btn btn-primary" href={review.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">{t('common.checkPrice')} →</a>
           )}
         </div>
       </aside>
@@ -121,7 +127,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
   </article>
 
   <div class="container" style="max-width:760px;">
-    <AdSlot label="In-article ad (AdSense)" />
+    <AdSlot label={t('common.ad')} />
   </div>
 
   <Faq faqs={faqs} />

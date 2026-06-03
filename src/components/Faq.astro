@@ -1,4 +1,7 @@
 ---
+import { getLangFromUrl, useTranslations } from '@i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+
 interface Faq { q: string; a: string; }
 interface Props { faqs: Faq[]; }
 const { faqs } = Astro.props as Props;
@@ -14,7 +17,7 @@ const jsonLd = {
 ---
 {faqs.length > 0 && (
   <section class="container container-narrow" style="margin:2.5rem auto;">
-    <h2>Frequently asked questions</h2>
+    <h2>{t('faq.title')}</h2>
     {faqs.map((f) => (
       <details style="border-bottom:1px solid var(--c-line);padding:.9rem 0;">
         <summary style="cursor:pointer;font-weight:600;font-family:var(--font-head);">{f.q}</summary>

@@ -1,33 +1,38 @@
 ---
-import { site, footerLinks, affiliateDisclosure } from '@data/site';
+import { site } from '@data/site';
+import { footerGroups } from '@i18n/ui';
+import { getLangFromUrl, useTranslations, localizePath } from '@i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col">
-        <a href="/" class="brand" style="color:#fff;margin-bottom:.8rem;">
+        <a href={localizePath('/', lang)} class="brand" style="color:#fff;margin-bottom:.8rem;">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#0a7d4d"/>
             <path d="M17.5 6 9 18h5l-1.5 8 9-13h-5l1-7z" fill="#ffb000"/>
           </svg>
           <span>{site.name}</span>
         </a>
-        <p style="font-size:.9rem;max-width:32ch;">{site.tagline} Independent, tested advice for charging your EV at home.</p>
+        <p style="font-size:.9rem;max-width:32ch;">{t('brand.tagline')} {t('footer.blurb')}</p>
       </div>
-      {Object.entries(footerLinks).map(([heading, links]) => (
+      {footerGroups.map((group) => (
         <div class="footer-col">
-          <h4>{heading}</h4>
+          <h4>{t(group.headingKey as any)}</h4>
           <ul>
-            {links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+            {group.links.map((l) => (<li><a href={localizePath(l.href, lang)}>{t(l.key as any)}</a></li>))}
           </ul>
         </div>
       ))}
     </div>
-    <p style="font-size:.78rem;color:#8da3b8;margin-top:2rem;max-width:80ch;">{affiliateDisclosure}</p>
+    <p style="font-size:.78rem;color:#8da3b8;margin-top:2rem;max-width:80ch;">{t('disclosure.text')}</p>
     <div class="footer-bottom">
-      <span>© {year} {site.name}. All rights reserved.</span>
-      <span>As an Amazon Associate we earn from qualifying purchases.</span>
+      <span>© {year} {site.name}. {t('footer.rights')}</span>
+      <span>{t('footer.amazon')}</span>
     </div>
   </div>
 </footer>

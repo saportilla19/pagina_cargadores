@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews', ({ data }) => !data.draft && data.lang === 'es');
+  return reviews.map((entry) => ({ params: { slug: entry.id.replace(/^es\//, '') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  pubDate={d.pubDate}
+  updatedDate={d.updatedDate}
+  author={d.author}
+  image={d.image}
+  keyword={d.keyword}
+  faqs={d.faqs}
+  kicker="Análisis"
+  breadcrumbs={[{ label: 'Análisis', href: '/reviews' }, { label: d.title }]}
+  review={{
+    productName: d.productName,
+    brand: d.brand,
+    rating: d.rating,
+    price: d.price,
+    pros: d.pros,
+    cons: d.cons,
+    affiliateUrl: d.affiliateUrl,
+  }}
+>
+  <Content />
+</ArticleLayout>

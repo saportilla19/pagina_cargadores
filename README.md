@@ -1,100 +1,116 @@
-# ⚡ VoltNest — Home EV Charging Affiliate Site
+# ⚡ VoltNest — Web de afiliados sobre carga de coches eléctricos en casa
 
-> **Charge smarter at home.** An SEO-first, monetization-ready content site for the **home EV charging** micro-niche, built with [Astro](https://astro.build). Includes the full strategy (market research → 24-month growth plan) and a content-automation toolkit that scales to 300+ articles.
+> **Carga en casa de forma inteligente.** Un sitio de contenidos orientado a SEO y listo para monetizar en el micronicho de la **carga de coches eléctricos (EV) en casa**, construido con [Astro](https://astro.build). Incluye toda la estrategia (investigación de mercado → plan de crecimiento a 24 meses) y un kit de automatización de contenidos que escala a más de 300 artículos.
 
-This repository contains **two things**:
+> 🌐 **Bilingüe (Español / Inglés).** Inglés en `/` (mercado de mayor CPC) y español en `/es/`, con selector de idioma y etiquetas `hreflang` para SEO. · 🇬🇧 [Read this in English](./README.en.md)
 
-1. **A production-ready website** (`/src`, `/public`) — fast, static, SEO-optimized.
-2. **A complete business playbook** (`/docs`) — niche selection, competition, SEO, content plan, monetization, affiliates, automation and financial projections (written in Spanish).
+Este repositorio contiene **dos cosas**:
+
+1. **Una web lista para producción** (`/src`, `/public`): rápida, estática y optimizada para SEO.
+2. **Un manual de negocio completo** (`/docs`): selección de nicho, competencia, SEO, plan de contenidos, monetización, afiliados, automatización y proyecciones financieras (en español).
 
 ---
 
-## 📊 The niche (data-backed)
+## 📊 El nicho (basado en datos)
 
-The home EV charger market is growing at **~26% CAGR** (USD 9.68B in 2025 → 39.4B by 2031), with high buyer intent, high CPC ($2–6), high ticket ($300–800) and a huge evergreen long-tail (per car model, per state incentive, installation, NACS adapters). Full analysis and the 20-niche evaluation are in [`docs/01-investigacion-de-mercado.md`](docs/01-investigacion-de-mercado.md).
+El mercado de cargadores residenciales crece a un **~26% anual (CAGR)** (de 9,68B USD en 2025 a 39,4B en 2031), con alta intención de compra, CPC alto (2–6 $), ticket alto (300–800 $) y una enorme cola larga perenne (por modelo de coche, por incentivo estatal, instalación, adaptadores NACS). El análisis completo y la evaluación de 20 nichos están en [`docs/01-investigacion-de-mercado.md`](docs/01-investigacion-de-mercado.md).
 
-## 🧱 Tech stack
+## 🧱 Tecnología
 
-- **Astro 5** (static output, near-perfect Core Web Vitals)
-- **Content Collections** (Markdown) for blog / reviews / comparisons / guides
-- **No CSS framework** — a lightweight custom design system (`src/styles/global.css`)
-- **@astrojs/sitemap** + RSS + full **JSON-LD** structured data (Article, Review, Product, FAQ, HowTo, BreadcrumbList, Organization, ItemList)
+- **Astro 5** (salida estática, Core Web Vitals casi perfectos)
+- **Colecciones de contenido** (Markdown) para blog / análisis / comparativas / guías
+- **i18n nativo** (EN/ES) con diccionario de traducciones, selector de idioma y `hreflang`
+- **Sin framework de CSS**: un sistema de diseño propio y ligero (`src/styles/global.css`)
+- **@astrojs/sitemap** + RSS + **datos estructurados JSON-LD** completos (Article, Review, Product, FAQ, HowTo, BreadcrumbList, Organization, ItemList)
 
-## 🚀 Quick start
+## 🚀 Inicio rápido
 
 ```bash
 npm install
 npm run dev        # http://localhost:4321
-npm run build      # static output in /dist
-npm run preview    # preview the production build
+npm run build      # salida estática en /dist
+npm run preview    # previsualizar la build de producción
 ```
 
-> Requires Node.js 18+ (built and tested on Node 22).
+> Requiere Node.js 18+ (probado en Node 22).
 
-## 🗂️ Project structure
+## 🌐 Idiomas (i18n)
+
+- **Inglés:** en la raíz `/` (es el idioma por defecto, mercado de mayor CPC).
+- **Español:** bajo `/es/`.
+- **Selector de idioma** en la cabecera (componente `LanguageSwitcher`).
+- **SEO multilingüe:** etiquetas `hreflang` en cada página y alternancias `xhtml:link` en el sitemap.
+
+Cómo funciona:
+- Las cadenas de interfaz viven en `src/i18n/ui.ts` (añade una clave y queda disponible con `useTranslations(lang)('clave')`).
+- Helpers en `src/i18n/utils.ts`: `getLangFromUrl`, `useTranslations`, `localizePath`, `alternatePath`.
+- Los artículos llevan un campo `lang` (`en` por defecto). Las versiones en español viven en la subcarpeta `es/` de cada colección (p. ej. `src/content/blog/es/...`). **Importante:** el slug en español debe coincidir con el inglés para que el selector de idioma enlace correctamente.
+
+## 🗂️ Estructura del proyecto
 
 ```
 .
-├── docs/                      # Business strategy (10 phases, Spanish)
-├── data/                      # content-plan.csv + .json (300-article calendar)
-├── scripts/                   # Automation (see below)
-├── public/                    # Logo, favicon, OG image, robots.txt
+├── docs/                      # Estrategia de negocio (10 fases, en español)
+├── data/                      # content-plan.csv + .json (calendario de 300 artículos)
+├── scripts/                   # Automatización (ver abajo)
+├── public/                    # Logo, favicon, imagen OG, robots.txt
 └── src/
-    ├── components/            # Seo, Header, Footer, AdSlot, ChargerTable, ...
-    ├── content/               # Markdown articles (blog, reviews, comparisons, guides)
+    ├── i18n/                  # ui.ts (diccionario) + utils.ts (helpers)
+    ├── components/            # Seo, Header, Footer, LanguageSwitcher, ChargerTable, ...
+    ├── content/               # Artículos Markdown (blog, reviews, comparisons, guides) + carpetas es/
     ├── data/                  # site.ts, products.ts, categories.ts
     ├── layouts/               # BaseLayout, ArticleLayout
-    ├── pages/                 # All routes (home, silos, legal, tools, RSS)
-    └── styles/global.css      # Design system
+    ├── pages/                 # Rutas EN (raíz) + rutas ES bajo /es/
+    └── styles/global.css      # Sistema de diseño
 ```
 
-## 🤖 Automation toolkit
+## 🤖 Kit de automatización
 
-| Command | What it does |
+| Comando | Qué hace |
 |---|---|
-| `npm run gen:calendar` | Generates the **300-article** editorial calendar (`data/content-plan.csv` + `.json`), 25/month for 12 months |
-| `node scripts/generate-articles.mjs --month=1` | Scaffolds SEO-ready Markdown stubs (frontmatter, FAQ schema, H2 outline, internal links) as `draft: true` |
-| `npm run links:internal` | Suggests contextual internal links within each SILO |
-| `node scripts/update-prices.mjs --write` | Updates affiliate prices/stock in `products.ts` (wire in Amazon PA-API via env vars) |
+| `npm run gen:calendar` | Genera el calendario editorial de **300 artículos** (`data/content-plan.csv` + `.json`), 25/mes durante 12 meses |
+| `node scripts/generate-articles.mjs --month=1` | Crea borradores Markdown listos para SEO (frontmatter, FAQ schema, esquema de H2, enlaces internos) como `draft: true` |
+| `npm run links:internal` | Sugiere enlaces internos contextuales dentro de cada SILO |
+| `node scripts/update-prices.mjs --write` | Actualiza precios/stock de afiliados en `products.ts` (conecta la API de Amazon PA-API con variables de entorno) |
 
-## 💰 Monetization (wired in the code)
+## 💰 Monetización (ya integrada en el código)
 
-Google AdSense (`AdSlot`), Amazon Associates + brand affiliates (`ChargerTable`, with `rel="sponsored nofollow noopener"`), FTC disclosure (`Disclosure`), email capture (`EmailOptin`) and an installation lead-gen angle. Revenue model and the 4 traffic scenarios (10k → 500k) are in [`docs/08-proyeccion-financiera.md`](docs/08-proyeccion-financiera.md).
+Google AdSense (`AdSlot`), Amazon Afiliados + afiliados de marca (`ChargerTable`, con `rel="sponsored nofollow noopener"`), aviso FTC (`Disclosure`), captación de email (`EmailOptin`) y un ángulo de lead-gen de instalación. El modelo de ingresos y los 4 escenarios de tráfico (10k → 500k) están en [`docs/08-proyeccion-financiera.md`](docs/08-proyeccion-financiera.md).
 
-## ⚙️ Configure before deploying
+## ⚙️ Configura antes de desplegar
 
-Edit `src/data/site.ts`:
-- `adsenseClientId` — your `ca-pub-...` id
-- `amazonTag` — your Amazon Associates tag
-- social handles / brand details
+Edita `src/data/site.ts`:
+- `adsenseClientId` — tu id `ca-pub-...`
+- `amazonTag` — tu etiqueta de Amazon Afiliados
+- redes sociales / datos de marca
 
-Edit `astro.config.mjs`:
-- `site` — your production domain
+Edita `astro.config.mjs`:
+- `site` — tu dominio de producción
 
-Then connect your email ESP (form `action` in `EmailOptin.astro` / `contact.astro`), add GA4 + Search Console, and a cookie-consent CMP for the EU. Full launch checklist in [`docs/09-entrega-final.md`](docs/09-entrega-final.md).
+Después conecta tu proveedor de email (atributo `action` del formulario en `EmailOptin.astro` / `contact.astro`), añade GA4 + Search Console y una plataforma de consentimiento de cookies para la UE. Checklist de lanzamiento completo en [`docs/09-entrega-final.md`](docs/09-entrega-final.md).
 
-## 🌐 Deploy
+## 🌐 Despliegue
 
-This is a static site — host it anywhere (Netlify, Vercel, Cloudflare Pages, GitHub Pages). A `netlify.toml` is included. CI builds on every push via GitHub Actions (`.github/workflows/ci.yml`).
+Es un sitio estático: puedes alojarlo donde quieras (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Se incluye un `netlify.toml`. La CI construye en cada push mediante GitHub Actions (`.github/workflows/ci.yml`).
 
-## 📚 Documentation index (`/docs`)
+## 📚 Índice de documentación (`/docs`)
 
-| File | Phase |
+| Archivo | Fase |
 |---|---|
-| `01-investigacion-de-mercado.md` | Market research & niche selection |
-| `02-analisis-de-competencia.md` | Competition analysis |
-| `03-estrategia-seo.md` | SEO strategy (keywords, SILO, EEAT, technical, semantic) |
-| `04-plan-de-contenidos.md` | 300-article content plan + 12-month calendar |
-| `05-monetizacion.md` | Monetization (AdSense, Amazon, brands, digital, email) |
-| `06-programas-afiliados.md` | Affiliate programs (commissions, cookies, EPC) |
-| `07-automatizacion.md` | Automation system |
-| `08-proyeccion-financiera.md` | Financial projections & ROI |
-| `09-entrega-final.md` | Brand, domain, logo, sitemap, wireframes, 24-month growth |
+| `01-investigacion-de-mercado.md` | Investigación de mercado y selección de nicho |
+| `02-analisis-de-competencia.md` | Análisis de competencia |
+| `03-estrategia-seo.md` | Estrategia SEO (keywords, SILO, EEAT, técnico, semántico) |
+| `04-plan-de-contenidos.md` | Plan de 300 artículos + calendario de 12 meses |
+| `05-monetizacion.md` | Monetización (AdSense, Amazon, marcas, digital, email) |
+| `06-programas-afiliados.md` | Programas de afiliados (comisiones, cookies, EPC) |
+| `07-automatizacion.md` | Sistema de automatización |
+| `08-proyeccion-financiera.md` | Proyecciones financieras y ROI |
+| `09-entrega-final.md` | Marca, dominio, logo, mapa del sitio, wireframes, crecimiento a 24 meses |
 
-## 📄 License
+## 📄 Licencia
 
-MIT — see [`LICENSE`](LICENSE). The legal pages (privacy, cookies, terms, affiliate disclosure) are templates and **not legal advice**; have them reviewed by an attorney before launch.
+MIT — ver [`LICENSE`](LICENSE). Las páginas legales (privacidad, cookies, términos, aviso de afiliados) son plantillas y **no constituyen asesoramiento legal**; revísalas con un abogado antes de lanzar.
 
 ---
 
-*Built with Kiro. Strategy figures are estimates for planning, not guarantees.*
+*Construido con Kiro. Las cifras de la estrategia son estimaciones para planificación, no garantías.*

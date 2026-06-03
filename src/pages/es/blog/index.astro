@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations, localizePath } from '@i18n/utils';
+
+const t = useTranslations('es');
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'es'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const slugOf = (id: string) => id.replace(/^es\//, '');
+---
+<BaseLayout
+  title="Blog de carga EV en casa"
+  description="Novedades, tutoriales y análisis sobre cargar tu coche eléctrico en casa: cargadores, instalación, adaptadores, costes e incentivos."
+>
+  <Breadcrumbs items={[{ label: 'Blog' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Blog</span>
+    <h1>La carga en casa, explicada</h1>
+    <p class="lead">Consejos prácticos y probados: desde elegir un cargador de Nivel 2 hasta reclamar tu ayuda.</p>
+  </div>
+  <div class="container">
+    {posts.length === 0 ? (
+      <p class="muted">Pronto publicaremos más artículos. Vuelve en breve.</p>
+    ) : (
+      <div class="grid grid-3">
+        {posts.map((p) => (
+          <ArticleCard href={localizePath(`/blog/${slugOf(p.id)}`, 'es')} title={p.data.title} description={p.data.description} kicker={t('label.article')} date={p.data.pubDate} />
+        ))}
+      </div>
+    )}
+    <AdSlot label={t('common.ad')} />
+  </div>
+</BaseLayout>

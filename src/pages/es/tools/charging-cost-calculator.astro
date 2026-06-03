@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AdSlot from '@components/AdSlot.astro';
+import Faq from '@components/Faq.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+
+const faqs = [
+  { q: '¿Cómo se calcula el coste de carga en casa?', a: 'Coste por carga = (kWh de batería usados) × (tu tarifa eléctrica en $/kWh) ÷ eficiencia de carga (~0,9). El coste mensual depende de cuántos kilómetros conduces y de la eficiencia de tu coche (km/kWh).' },
+  { q: '¿Es más barato cargar en casa que en un cargador rápido público?', a: 'Casi siempre. La electricidad doméstica suele costar $0,10–$0,30/kWh frente a $0,40–$0,60/kWh en muchos cargadores rápidos, así que cargar en casa suele ser 2–4 veces más barato.' },
+  { q: '¿Cuánto puedo ahorrar frente a la gasolina?', a: 'La mayoría de conductores ahorran entre $800 y $1.500 al año cargando en casa en lugar de repostar gasolina, según la tarifa local y el kilometraje.' },
+];
+const howTo = [{
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  inLanguage: 'es-ES',
+  name: 'Calcula el coste de carga de tu EV en casa',
+  step: [
+    { '@type': 'HowToStep', name: 'Introduce tu tarifa eléctrica' },
+    { '@type': 'HowToStep', name: 'Introduce tu kilometraje y la eficiencia del coche' },
+    { '@type': 'HowToStep', name: 'Consulta tu coste mensual y anual y el ahorro frente a la gasolina' },
+  ],
+}];
+---
+<BaseLayout
+  title="Calculadora de coste de carga EV en casa (2026)"
+  description="Calculadora gratuita: estima cuánto cuesta cargar tu coche eléctrico en casa cada mes y cuánto ahorras frente a la gasolina, según tu batería, tarifa y kilometraje."
+  jsonLd={howTo}
+>
+  <Breadcrumbs items={[{ label: 'Herramientas', href: '/tools/charging-cost-calculator' }, { label: 'Calculadora de coste de carga' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Herramienta gratuita</span>
+    <h1>Calculadora de coste de carga EV en casa</h1>
+    <p class="lead">Descubre tu coste mensual real de cargar en casa y cuánto ahorras frente a la gasolina.</p>
+  </div>
+
+  <div class="container container-narrow">
+    <div class="card tools" style="padding:1.6rem;">
+      <div style="display:grid;gap:1rem;grid-template-columns:1fr 1fr;">
+        <label>Tarifa eléctrica ($/kWh)<input id="rate" type="number" step="0.01" value="0.17" /></label>
+        <label>Kilómetros al mes<input id="miles" type="number" value="1600" /></label>
+        <label>Eficiencia (km/kWh)<input id="eff" type="number" step="0.1" value="5.6" /></label>
+        <label>Precio gasolina ($/L)<input id="gas" type="number" step="0.01" value="1.50" /></label>
+        <label>Consumo equivalente (L/100km)<input id="lp" type="number" step="0.1" value="7.8" /></label>
+        <label>Eficiencia de carga<input id="ceff" type="number" step="0.01" value="0.9" /></label>
+      </div>
+      <div id="result" style="margin-top:1.4rem;padding:1.2rem;border-radius:12px;background:var(--c-bg-soft);"></div>
+    </div>
+    <p class="muted" style="font-size:.85rem;">Solo estimaciones. Tu compañía puede usar tarifas por tramos u horarias: consulta tu factura para tu $/kWh exacto.</p>
+  </div>
+
+  <style>
+    .tools label { display:flex; flex-direction:column; font-weight:600; font-size:.9rem; gap:.3rem; }
+    .tools input { padding:.6rem .7rem; border:1px solid var(--c-line); border-radius:9px; font-size:1rem; }
+    #result h3 { margin:0 0 .4rem; }
+    @media (max-width:520px){ .tools > div { grid-template-columns:1fr !important; } }
+  </style>
+
+  <script is:inline>
+    function calc() {
+      const v = (id) => parseFloat(document.getElementById(id).value) || 0;
+      const rate = v('rate'), miles = v('miles'), eff = v('eff'), gas = v('gas'), lp = v('lp'), ceff = v('ceff') || 0.9;
+      const kwh = eff > 0 ? (miles / eff) / ceff : 0;
+      const evMonthly = kwh * rate;
+      const gasMonthly = (miles / 100) * lp * gas;
+      const save = gasMonthly - evMonthly;
+      const fmt = (n) => '$' + n.toLocaleString('es-ES', { maximumFractionDigits: 0 });
+      document.getElementById('result').innerHTML =
+        '<h3>' + fmt(evMonthly) + ' al mes por cargar en casa</h3>' +
+        '<p style="margin:.2rem 0;">≈ ' + fmt(evMonthly * 12) + ' al año · ' + Math.round(kwh) + ' kWh/mes</p>' +
+        '<p style="margin:.2rem 0;color:var(--c-brand);font-weight:700;">Ahorras unos ' + fmt(save) + '/mes (' + fmt(save * 12) + '/año) frente a la gasolina</p>';
+    }
+    document.querySelectorAll('#rate,#miles,#eff,#gas,#lp,#ceff').forEach((el) => el.addEventListener('input', calc));
+    calc();
+  </script>
+
+  <AdSlot label="Publicidad" />
+  <Faq faqs={faqs} />
+  <EmailOptin />
+</BaseLayout>

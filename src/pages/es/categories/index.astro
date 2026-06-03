@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { categories, localizedCategory } from '@data/categories';
+import { localizePath } from '@i18n/utils';
+---
+<BaseLayout
+  title="Categorías — Temas de carga EV en casa"
+  description="Explora todas las secciones de VoltNest: mejores cargadores, cargadores por modelo, instalación, incentivos, adaptadores y accesorios."
+>
+  <Breadcrumbs items={[{ label: 'Categorías', href: '/categories' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Secciones</span>
+    <h1>Todas las categorías</h1>
+    <p class="lead">Organizamos el contenido en silos temáticos para que tú (y Google) encontréis justo lo que buscáis.</p>
+  </div>
+  <div class="container">
+    <div class="grid grid-3">
+      {categories.map((c0) => {
+        const c = localizedCategory(c0, 'es');
+        return (
+          <a class="card" href={localizePath(`/categories/${c.slug}`, 'es')} style="text-decoration:none;">
+            <div class="card-body">
+              <span style="font-size:2rem;">{c.icon}</span>
+              <h3 style="margin:.3rem 0 0;">{c.title}</h3>
+              <p>{c.description}</p>
+              <span class="meta" style="color:var(--c-brand);font-weight:600;">Explorar →</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

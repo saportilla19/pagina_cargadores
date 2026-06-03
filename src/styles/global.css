@@ -188,3 +188,10 @@ table.compare .pick { color: var(--c-brand); font-weight: 700; }
 .pill:hover { border-color: var(--c-brand); color: var(--c-brand); text-decoration: none; }
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 12px; top: 12px; background: #fff; padding: .5rem 1rem; z-index: 100; border-radius: 8px; }
+
+
+/* Language switcher placement in nav */
+.nav-lang { display: flex; align-items: center; }
+@media (min-width: 881px) {
+  .nav-lang { margin-left: .4rem; padding-left: 1rem; border-left: 1px solid var(--c-line); }
+}

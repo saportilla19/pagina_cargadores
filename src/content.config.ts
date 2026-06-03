@@ -9,6 +9,8 @@ const baseFields = {
   author: z.string().default('VoltNest Editorial Team'),
   image: z.string().optional(),
   draft: z.boolean().default(false),
+  // i18n: 'en' (default) or 'es'. ES articles live under each collection's es/ folder.
+  lang: z.enum(['en', 'es']).default('en'),
   // SEO
   keyword: z.string().optional(),
   secondaryKeywords: z.array(z.string()).default([]),

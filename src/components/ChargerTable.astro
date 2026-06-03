@@ -1,19 +1,44 @@
 ---
 import { products as allProducts } from '@data/products';
+import { getLangFromUrl, useTranslations } from '@i18n/utils';
+const t = useTranslations(getLangFromUrl(Astro.url));
+
 interface Props { limit?: number; }
 const { limit } = Astro.props as Props;
 const rows = limit ? allProducts.slice(0, limit) : allProducts;
+
+const th = {
+  charger: t('nav.reviews') === 'Análisis' ? 'Cargador' : 'Charger',
+  amps: 'A',
+  connector: t('nav.reviews') === 'Análisis' ? 'Conector' : 'Connector',
+  smart: t('nav.reviews') === 'Análisis' ? 'Inteligente' : 'Smart',
+  bestFor: t('common.bestFor'),
+  price: t('nav.reviews') === 'Análisis' ? 'Precio' : 'Price',
+};
+const lang = getLangFromUrl(Astro.url);
+
+// ES labels for the "best for" column, keyed by product id (EN lives in products.ts).
+const bestForEs: Record<string, string> = {
+  'emporia-level2': 'La mayoría de propietarios con presupuesto ajustado',
+  'wallbox-pulsar-plus': 'Hogares con varios coches eléctricos',
+  'chargepoint-home-flex': 'Usuarios avanzados de hogar inteligente',
+  'grizzl-e-classic': 'Instalaciones exteriores / clima frío',
+  'tesla-wall-connector': 'Vehículos Tesla y NACS',
+  'shockflo-s1': 'Presupuestos más ajustados',
+};
+const bestForText = (p: { id: string; bestFor: string }) =>
+  lang === 'es' ? (bestForEs[p.id] ?? p.bestFor) : p.bestFor;
 ---
 <div class="table-wrap">
   <table class="compare">
     <thead>
       <tr>
-        <th>Charger</th>
-        <th>Amps</th>
-        <th>Connector</th>
-        <th>Smart</th>
-        <th>Best for</th>
-        <th>Price</th>
+        <th>{th.charger}</th>
+        <th>{th.amps}</th>
+        <th>{th.connector}</th>
+        <th>{th.smart}</th>
+        <th>{th.bestFor}</th>
+        <th>{th.price}</th>
         <th></th>
       </tr>
     </thead>
@@ -22,20 +47,20 @@ const rows = limit ? allProducts.slice(0, limit) : allProducts;
         <tr>
           <td>
             <strong class={i === 0 ? 'pick' : ''}>{p.name}</strong>
-            {i === 0 && <span class="badge" style="margin-left:.4rem;">Top pick</span>}
+            {i === 0 && <span class="badge" style="margin-left:.4rem;">{t('common.topPick')}</span>}
             <div class="muted" style="font-size:.82rem;">{p.brand}</div>
           </td>
           <td>{p.amps}A</td>
           <td>{p.connector}</td>
-          <td>{p.smart ? 'Yes' : 'No'}</td>
-          <td>{p.bestFor}</td>
-          <td>{p.inStock ? `~$${p.price}` : 'Out of stock'}</td>
+          <td>{p.smart ? (lang === 'es' ? 'Sí' : 'Yes') : 'No'}</td>
+          <td>{bestForText(p)}</td>
+          <td>{p.inStock ? `~$${p.price}` : t('common.outOfStock')}</td>
           <td>
-            <a class="btn btn-primary" style="padding:.5em 1em;font-size:.85rem;" href={p.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">Check price</a>
+            <a class="btn btn-primary" style="padding:.5em 1em;font-size:.85rem;" href={p.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">{t('common.checkPrice')}</a>
           </td>
         </tr>
       ))}
     </tbody>
   </table>
 </div>
-<p class="muted" style="font-size:.82rem;">Prices are indicative and update automatically. We may earn a commission from links above.</p>
+<p class="muted" style="font-size:.82rem;">{t('table.note')}</p>

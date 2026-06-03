@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+---
+<BaseLayout title="Política editorial — VoltNest" description="Cómo investiga, prueba, analiza y actualiza VoltNest sus contenidos: nuestros estándares de precisión, independencia y EEAT.">
+  <Breadcrumbs items={[{ label: 'Política editorial', href: '/editorial-policy' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Confianza</span>
+    <h1>Política editorial</h1>
+  </div>
+  <div class="container container-narrow prose">
+    <h2>Independencia</h2>
+    <p>Nuestros rankings son editorialmente independientes. Los fabricantes y socios afiliados no pueden comprar una mejor puntuación, posición o análisis. El contenido patrocinado, si alguna vez se publica, se etiqueta claramente como tal.</p>
+    <h2>Pruebas y fuentes</h2>
+    <p>Priorizamos las pruebas prácticas. Cuando nos basamos en especificaciones del fabricante o datos de terceros, citamos la fuente. Las velocidades de carga, los costes de instalación y los incentivos se verifican con fuentes primarias (documentación del fabricante, organismos oficiales y compañías eléctricas).</p>
+    <h2>Revisión experta</h2>
+    <p>Un electricista colegiado revisa el contenido sensible sobre seguridad y electricidad antes de publicarlo.</p>
+    <h2>Actualizaciones y correcciones</h2>
+    <p>Los artículos muestran la fecha de publicación y, cuando procede, de actualización. Revisamos las guías perennes al menos cada 6–12 meses y de inmediato cuando cambian normativas, precios o incentivos. Las correcciones se hacen de forma transparente.</p>
+    <h2>Identidad del autor (EEAT)</h2>
+    <p>Cada artículo indica su autor y, en el contenido técnico, el electricista revisor. Las biografías describen experiencia real y relevante.</p>
+  </div>
+</BaseLayout>

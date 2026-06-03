@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('comparisons', ({ data }) => !data.draft && data.lang === 'es');
+  return items.map((entry) => ({ params: { slug: entry.id.replace(/^es\//, '') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  pubDate={d.pubDate}
+  updatedDate={d.updatedDate}
+  author={d.author}
+  image={d.image}
+  keyword={d.keyword}
+  faqs={d.faqs}
+  kicker="Comparativa"
+  breadcrumbs={[{ label: 'Comparativas', href: '/comparisons' }, { label: d.title }]}
+>
+  <Content />
+</ArticleLayout>
