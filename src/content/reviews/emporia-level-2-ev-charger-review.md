@@ -14,7 +14,7 @@ productName: "Emporia Level 2 EV Charger"
 brand: "Emporia"
 rating: 4.7
 price: 399
-affiliateUrl: "https://www.amazon.com/dp/EXAMPLE?tag=voltnest-20"
+affiliateUrl: "https://www.amazon.com/s?k=Emporia+Level+2+EV+Charger&tag=voltnest-20"
 pros:
   - "48A charging at a mid-range price"
   - "Built-in energy monitoring and scheduling"

@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import ArticleCard from '@components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
+import { localizePath } from '@i18n/utils';
 
 const guides = (await getCollection('guides', ({ data }) => !data.draft && data.lang === 'en'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -23,7 +24,7 @@ const guides = (await getCollection('guides', ({ data }) => !data.draft && data.
     ) : (
       <div class="grid grid-3">
         {guides.map((g) => (
-          <ArticleCard href={`/guides/${g.id}`} title={g.data.title} description={g.data.description} kicker="Guide" date={g.data.pubDate} />
+          <ArticleCard href={localizePath(`/guides/${g.id}`, 'en')} title={g.data.title} description={g.data.description} kicker="Guide" date={g.data.pubDate} />
         ))}
       </div>
     )}

@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { site } from '@data/site';
+import { localizePath } from '@i18n/utils';
 ---
 <BaseLayout title="Terms & Conditions" description="The terms and conditions governing your use of VoltNest.">
   <Breadcrumbs items={[{ label: 'Terms & Conditions' }]} />
@@ -17,7 +18,7 @@ import { site } from '@data/site';
     <h2>No professional advice</h2>
     <p>Information on {site.name}, including electrical and installation guidance, is educational and not a substitute for advice from a licensed electrician or professional. Always follow local codes and hire qualified professionals for installation. We are not liable for damages arising from reliance on our content.</p>
     <h2>Affiliate links &amp; third parties</h2>
-    <p>We link to third-party retailers and may earn commissions (see our <a href="/affiliate-disclosure">affiliate disclosure</a>). We are not responsible for third-party websites, products, prices or availability.</p>
+    <p>We link to third-party retailers and may earn commissions (see our <a href={localizePath('/affiliate-disclosure', 'en')}>affiliate disclosure</a>). We are not responsible for third-party websites, products, prices or availability.</p>
     <h2>Limitation of liability</h2>
     <p>The site is provided "as is" without warranties of any kind. To the maximum extent permitted by law, we disclaim liability for any indirect or consequential damages.</p>
     <h2>Changes</h2>

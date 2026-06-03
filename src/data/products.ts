@@ -1,5 +1,8 @@
 // Affiliate product catalog. Prices/links are updated by scripts/update-prices.mjs.
-// Replace affiliateUrl with your real Amazon/brand tracking links.
+//
+// affiliateUrl currently uses WORKING Amazon SEARCH links that carry your associate tag.
+// They always resolve (no "page not found"). When you have real product ASINs, swap each
+// to a direct link, e.g. https://www.amazon.com/dp/<ASIN>?tag=voltnest-20
 export interface Product {
   id: string;
   name: string;
@@ -31,7 +34,7 @@ export const products: Product[] = [
     cableLength: 24,
     rating: 4.7,
     network: 'amazon',
-    affiliateUrl: 'https://www.amazon.com/dp/EXAMPLE?tag=voltnest-20',
+    affiliateUrl: 'https://www.amazon.com/s?k=Emporia+Level+2+EV+Charger&tag=voltnest-20',
     inStock: true,
     highlight: 'Best value 48A smart charger with energy monitoring',
     bestFor: 'Most EV owners on a budget',
@@ -48,7 +51,7 @@ export const products: Product[] = [
     cableLength: 25,
     rating: 4.6,
     network: 'amazon',
-    affiliateUrl: 'https://www.amazon.com/dp/EXAMPLE?tag=voltnest-20',
+    affiliateUrl: 'https://www.amazon.com/s?k=Wallbox+Pulsar+Plus+48A&tag=voltnest-20',
     inStock: true,
     highlight: 'Compact premium charger with strong app + power sharing',
     bestFor: 'Multi-EV households',
@@ -65,7 +68,7 @@ export const products: Product[] = [
     cableLength: 23,
     rating: 4.5,
     network: 'amazon',
-    affiliateUrl: 'https://www.amazon.com/dp/EXAMPLE?tag=voltnest-20',
+    affiliateUrl: 'https://www.amazon.com/s?k=ChargePoint+Home+Flex&tag=voltnest-20',
     inStock: true,
     highlight: 'Mature app + network integration, adjustable amperage',
     bestFor: 'Smart-home power users',
@@ -82,7 +85,7 @@ export const products: Product[] = [
     cableLength: 24,
     rating: 4.4,
     network: 'amazon',
-    affiliateUrl: 'https://www.amazon.com/dp/EXAMPLE?tag=voltnest-20',
+    affiliateUrl: 'https://www.amazon.com/s?k=Grizzl-E+Classic+EV+Charger&tag=voltnest-20',
     inStock: true,
     highlight: 'Rugged, weatherproof, no-frills reliability',
     bestFor: 'Outdoor / cold-climate installs',
@@ -99,7 +102,7 @@ export const products: Product[] = [
     cableLength: 24,
     rating: 4.7,
     network: 'amazon',
-    affiliateUrl: 'https://www.amazon.com/dp/EXAMPLE?tag=voltnest-20',
+    affiliateUrl: 'https://www.amazon.com/s?k=Tesla+Wall+Connector&tag=voltnest-20',
     inStock: true,
     highlight: 'Best pick for Tesla and NACS-native EVs',
     bestFor: 'Tesla & NACS vehicles',
@@ -116,7 +119,7 @@ export const products: Product[] = [
     cableLength: 25,
     rating: 4.3,
     network: 'amazon',
-    affiliateUrl: 'https://www.amazon.com/dp/EXAMPLE?tag=voltnest-20',
+    affiliateUrl: 'https://www.amazon.com/s?k=ShockFlo+Level+2+EV+Charger&tag=voltnest-20',
     inStock: true,
     highlight: 'Cheapest reliable smart charger we tested',
     bestFor: 'Tightest budgets',

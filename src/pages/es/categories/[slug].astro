@@ -33,7 +33,7 @@ export async function getStaticPaths() {
       items: all
         .filter((e) => (e.data as any).cluster === cat.slug)
         .map((e) => ({
-          href: `/es/${e._type}/${strip(e.id)}`,
+          href: localizePath(`/${e._type}/${strip(e.id)}`, 'es'),
           title: e.data.title,
           description: e.data.description,
           date: e.data.pubDate,

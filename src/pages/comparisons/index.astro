@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import ArticleCard from '@components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
+import { localizePath } from '@i18n/utils';
 
 const comparisons = (await getCollection('comparisons', ({ data }) => !data.draft && data.lang === 'en'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -23,7 +24,7 @@ const comparisons = (await getCollection('comparisons', ({ data }) => !data.draf
     ) : (
       <div class="grid grid-3">
         {comparisons.map((c) => (
-          <ArticleCard href={`/comparisons/${c.id}`} title={c.data.title} description={c.data.description} kicker="Comparison" date={c.data.pubDate} />
+          <ArticleCard href={localizePath(`/comparisons/${c.id}`, 'en')} title={c.data.title} description={c.data.description} kicker="Comparison" date={c.data.pubDate} />
         ))}
       </div>
     )}

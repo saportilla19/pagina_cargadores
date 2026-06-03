@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { categories } from '@data/categories';
+import { localizePath } from '@i18n/utils';
 ---
 <BaseLayout
   title="Categories — Home EV Charging Topics"
@@ -16,7 +17,7 @@ import { categories } from '@data/categories';
   <div class="container">
     <div class="grid grid-3">
       {categories.map((c) => (
-        <a class="card" href={`/categories/${c.slug}`} style="text-decoration:none;">
+        <a class="card" href={localizePath(`/categories/${c.slug}`, 'en')} style="text-decoration:none;">
           <div class="card-body">
             <span style="font-size:2rem;">{c.icon}</span>
             <h3 style="margin:.3rem 0 0;">{c.title}</h3>

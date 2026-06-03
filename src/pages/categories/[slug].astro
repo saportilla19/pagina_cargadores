@@ -7,6 +7,7 @@ import AdSlot from '@components/AdSlot.astro';
 import EmailOptin from '@components/EmailOptin.astro';
 import { categories } from '@data/categories';
 import { getCollection } from 'astro:content';
+import { localizePath } from '@i18n/utils';
 
 export async function getStaticPaths() {
   const blog = await getCollection('blog', ({ data }) => !data.draft && data.lang === 'en');
@@ -28,7 +29,7 @@ export async function getStaticPaths() {
       items: all
         .filter((e) => (e.data as any).cluster === cat.slug)
         .map((e) => ({
-          href: `/${e._type}/${e.id}`,
+          href: localizePath(`/${e._type}/${e.id}`, 'en'),
           title: e.data.title,
           description: e.data.description,
           date: e.data.pubDate,

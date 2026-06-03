@@ -4,6 +4,7 @@ import Breadcrumbs from '@components/Breadcrumbs.astro';
 import ArticleCard from '@components/ArticleCard.astro';
 import AdSlot from '@components/AdSlot.astro';
 import { getCollection } from 'astro:content';
+import { localizePath } from '@i18n/utils';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'en'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -24,7 +25,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lan
     ) : (
       <div class="grid grid-3">
         {posts.map((p) => (
-          <ArticleCard href={`/blog/${p.id}`} title={p.data.title} description={p.data.description} kicker={p.data.cluster ?? 'Article'} date={p.data.pubDate} />
+          <ArticleCard href={localizePath(`/blog/${p.id}`, 'en')} title={p.data.title} description={p.data.description} kicker={p.data.cluster ?? 'Article'} date={p.data.pubDate} />
         ))}
       </div>
     )}

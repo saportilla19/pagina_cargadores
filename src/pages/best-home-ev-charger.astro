@@ -8,6 +8,7 @@ import Faq from '@components/Faq.astro';
 import EmailOptin from '@components/EmailOptin.astro';
 import { products } from '@data/products';
 import { site } from '@data/site';
+import { localizePath, withBase } from '@i18n/utils';
 
 const top3 = products.slice(0, 3);
 const faqs = [
@@ -21,7 +22,7 @@ const itemListSchema = [{
   '@type': 'ItemList',
   itemListElement: top3.map((p, i) => ({
     '@type': 'ListItem', position: i + 1, name: p.name,
-    url: new URL('/best-home-ev-charger', site.url).href,
+    url: new URL(withBase('/best-home-ev-charger'), site.url).href,
   })),
 }];
 ---
@@ -64,9 +65,9 @@ const itemListSchema = [{
     <h2>How to choose</h2>
     <ul>
       <li><strong>Amperage:</strong> match your car's onboard charger — usually 40–48A is ideal.</li>
-      <li><strong>Connector:</strong> J1772 for most non-Tesla EVs today; NACS is becoming standard in 2025–2026. <a href="/categories/adapters-connectors">See adapters →</a></li>
+      <li><strong>Connector:</strong> J1772 for most non-Tesla EVs today; NACS is becoming standard in 2025–2026. <a href={localizePath('/categories/adapters-connectors', 'en')}>See adapters →</a></li>
       <li><strong>Smart vs basic:</strong> smart chargers enable scheduling to off-peak rates and energy tracking.</li>
-      <li><strong>Install type:</strong> plug-in for flexibility, hardwired for outdoor/high-amperage. <a href="/categories/installation">Installation costs →</a></li>
+      <li><strong>Install type:</strong> plug-in for flexibility, hardwired for outdoor/high-amperage. <a href={localizePath('/categories/installation', 'en')}>Installation costs →</a></li>
     </ul>
   </section>
 
