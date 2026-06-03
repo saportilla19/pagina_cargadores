@@ -1,0 +1,26 @@
+---
+interface Faq { q: string; a: string; }
+interface Props { faqs: Faq[]; }
+const { faqs } = Astro.props as Props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+{faqs.length > 0 && (
+  <section class="container container-narrow" style="margin:2.5rem auto;">
+    <h2>Frequently asked questions</h2>
+    {faqs.map((f) => (
+      <details style="border-bottom:1px solid var(--c-line);padding:.9rem 0;">
+        <summary style="cursor:pointer;font-weight:600;font-family:var(--font-head);">{f.q}</summary>
+        <p style="margin:.6rem 0 0;color:var(--c-ink-soft);">{f.a}</p>
+      </details>
+    ))}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </section>
+)}

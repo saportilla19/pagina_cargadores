@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const comparisons = (await getCollection('comparisons', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout
+  title="EV Charger Comparisons (Head-to-Head)"
+  description="Side-by-side comparisons of the most popular home EV chargers so you can pick the right one in minutes."
+>
+  <Breadcrumbs items={[{ label: 'Comparisons' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Comparisons</span>
+    <h1>EV charger comparisons</h1>
+    <p class="lead">Brand vs brand, amperage vs amperage. We break down the differences that actually matter.</p>
+  </div>
+  <div class="container">
+    {comparisons.length === 0 ? (
+      <p class="muted">Comparisons are publishing soon.</p>
+    ) : (
+      <div class="grid grid-3">
+        {comparisons.map((c) => (
+          <ArticleCard href={`/comparisons/${c.id}`} title={c.data.title} description={c.data.description} kicker="Comparison" date={c.data.pubDate} />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

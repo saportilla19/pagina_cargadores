@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+---
+<BaseLayout title="Cookie Policy" description="How VoltNest uses cookies and similar technologies, and how you can control them.">
+  <Breadcrumbs items={[{ label: 'Cookie Policy' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Legal</span>
+    <h1>Cookie policy</h1>
+    <p class="muted">Last updated: June 2026</p>
+  </div>
+  <div class="container container-narrow prose">
+    <p>{site.name} uses cookies and similar technologies to make the site work, understand how it is used, and serve advertising.</p>
+    <h2>Types of cookies we use</h2>
+    <ul>
+      <li><strong>Essential:</strong> required for basic site functionality.</li>
+      <li><strong>Analytics:</strong> help us understand traffic and improve content (e.g., Google Analytics).</li>
+      <li><strong>Advertising:</strong> used by Google AdSense and partners to serve and measure ads, including personalized ads where permitted.</li>
+    </ul>
+    <h2>Managing cookies</h2>
+    <p>You can control or delete cookies in your browser settings, and opt out of personalized ads via <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>. For visitors in the EEA/UK, we present a consent banner that lets you accept or reject non-essential cookies.</p>
+    <h2>Contact</h2>
+    <p>Questions about cookies? Email <a href="mailto:privacy@voltnest.com">privacy@voltnest.com</a>.</p>
+    <p class="muted"><em>This template is not legal advice. For EEA/UK compliance, implement a Consent Management Platform (CMP) that supports Google Consent Mode v2.</em></p>
+  </div>
+</BaseLayout>

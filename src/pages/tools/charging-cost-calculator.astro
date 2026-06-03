@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AdSlot from '@components/AdSlot.astro';
+import Faq from '@components/Faq.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+
+const faqs = [
+  { q: 'How is home charging cost calculated?', a: 'Cost per charge = (battery kWh used) × (your electricity rate in $/kWh) ÷ charging efficiency (~0.9). Monthly cost scales with how many miles you drive and your car efficiency (miles/kWh).' },
+  { q: 'Is it cheaper to charge at home than at a public DC fast charger?', a: 'Almost always. Home electricity typically costs $0.10–$0.30/kWh versus $0.40–$0.60/kWh at many fast chargers, so home charging is usually 2–4x cheaper.' },
+  { q: 'How much can I save vs gas?', a: 'Most drivers save $800–$1,500 per year charging at home instead of buying gasoline, depending on local rates and mileage.' },
+];
+const howTo = [{
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Calculate your EV home charging cost',
+  step: [
+    { '@type': 'HowToStep', name: 'Enter your battery size and electricity rate' },
+    { '@type': 'HowToStep', name: 'Enter your monthly mileage and car efficiency' },
+    { '@type': 'HowToStep', name: 'Read your monthly and yearly cost plus gas savings' },
+  ],
+}];
+---
+<BaseLayout
+  title="EV Home Charging Cost Calculator (2026)"
+  description="Free calculator: estimate exactly what it costs to charge your EV at home each month, and how much you save vs. gasoline. Based on your battery, rate and mileage."
+  jsonLd={howTo}
+>
+  <Breadcrumbs items={[{ label: 'Tools', href: '/tools/charging-cost-calculator' }, { label: 'Charging Cost Calculator' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Free tool</span>
+    <h1>EV home charging cost calculator</h1>
+    <p class="lead">See your real monthly cost to charge at home — and how much you save vs. gas.</p>
+  </div>
+
+  <div class="container container-narrow">
+    <div class="card tools" style="padding:1.6rem;">
+      <div style="display:grid;gap:1rem;grid-template-columns:1fr 1fr;">
+        <label>Electricity rate ($/kWh)<input id="rate" type="number" step="0.01" value="0.17" /></label>
+        <label>Miles driven / month<input id="miles" type="number" value="1000" /></label>
+        <label>Efficiency (mi/kWh)<input id="eff" type="number" step="0.1" value="3.5" /></label>
+        <label>Gas price ($/gal)<input id="gas" type="number" step="0.1" value="3.50" /></label>
+        <label>Comparable MPG<input id="mpg" type="number" value="30" /></label>
+        <label>Charging efficiency<input id="ceff" type="number" step="0.01" value="0.9" /></label>
+      </div>
+      <div id="result" style="margin-top:1.4rem;padding:1.2rem;border-radius:12px;background:var(--c-bg-soft);"></div>
+    </div>
+    <p class="muted" style="font-size:.85rem;">Estimates only. Your utility may use tiered or time-of-use rates — check your bill for your exact $/kWh.</p>
+  </div>
+
+  <style>
+    .tools label { display:flex; flex-direction:column; font-weight:600; font-size:.9rem; gap:.3rem; }
+    .tools input { padding:.6rem .7rem; border:1px solid var(--c-line); border-radius:9px; font-size:1rem; }
+    #result h3 { margin:0 0 .4rem; }
+    @media (max-width:520px){ .tools > div { grid-template-columns:1fr !important; } }
+  </style>
+
+  <script is:inline>
+    function calc() {
+      const v = (id) => parseFloat(document.getElementById(id).value) || 0;
+      const rate = v('rate'), miles = v('miles'), eff = v('eff'), gas = v('gas'), mpg = v('mpg'), ceff = v('ceff') || 0.9;
+      const kwh = eff > 0 ? (miles / eff) / ceff : 0;
+      const evMonthly = kwh * rate;
+      const gasMonthly = mpg > 0 ? (miles / mpg) * gas : 0;
+      const save = gasMonthly - evMonthly;
+      const fmt = (n) => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      document.getElementById('result').innerHTML =
+        '<h3>' + fmt(evMonthly) + ' / month to charge at home</h3>' +
+        '<p style="margin:.2rem 0;">≈ ' + fmt(evMonthly * 12) + ' per year · ' + Math.round(kwh) + ' kWh/month</p>' +
+        '<p style="margin:.2rem 0;color:var(--c-brand);font-weight:700;">You save about ' + fmt(save) + '/month (' + fmt(save * 12) + '/year) vs. gas</p>';
+    }
+    document.querySelectorAll('#rate,#miles,#eff,#gas,#mpg,#ceff').forEach((el) => el.addEventListener('input', calc));
+    calc();
+  </script>
+
+  <AdSlot label="In-content ad (AdSense)" />
+  <Faq faqs={faqs} />
+  <EmailOptin />
+</BaseLayout>

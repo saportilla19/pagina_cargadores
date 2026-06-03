@@ -1,0 +1,41 @@
+---
+import { products as allProducts } from '@data/products';
+interface Props { limit?: number; }
+const { limit } = Astro.props as Props;
+const rows = limit ? allProducts.slice(0, limit) : allProducts;
+---
+<div class="table-wrap">
+  <table class="compare">
+    <thead>
+      <tr>
+        <th>Charger</th>
+        <th>Amps</th>
+        <th>Connector</th>
+        <th>Smart</th>
+        <th>Best for</th>
+        <th>Price</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((p, i) => (
+        <tr>
+          <td>
+            <strong class={i === 0 ? 'pick' : ''}>{p.name}</strong>
+            {i === 0 && <span class="badge" style="margin-left:.4rem;">Top pick</span>}
+            <div class="muted" style="font-size:.82rem;">{p.brand}</div>
+          </td>
+          <td>{p.amps}A</td>
+          <td>{p.connector}</td>
+          <td>{p.smart ? 'Yes' : 'No'}</td>
+          <td>{p.bestFor}</td>
+          <td>{p.inStock ? `~$${p.price}` : 'Out of stock'}</td>
+          <td>
+            <a class="btn btn-primary" style="padding:.5em 1em;font-size:.85rem;" href={p.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">Check price</a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="muted" style="font-size:.82rem;">Prices are indicative and update automatically. We may earn a commission from links above.</p>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Disclosure from '@components/Disclosure.astro';
+import ChargerTable from '@components/ChargerTable.astro';
+import AdSlot from '@components/AdSlot.astro';
+import Faq from '@components/Faq.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+import { products } from '@data/products';
+import { site } from '@data/site';
+
+const top3 = products.slice(0, 3);
+const faqs = [
+  { q: 'What amperage home EV charger do I need?', a: 'For most EVs a 40–48A (9.6–11.5 kW) Level 2 charger is the sweet spot. It fully charges overnight and matches the onboard charger of the vast majority of 2024–2026 EVs. Going higher only helps if your car and panel support it.' },
+  { q: 'Hardwired or plug-in (NEMA 14-50)?', a: 'Plug-in is easier to move and service; hardwired is required outdoors in some jurisdictions and for units above 48A. Both are safe when installed by a licensed electrician on a properly sized circuit.' },
+  { q: 'Do I need a permit to install a Level 2 charger?', a: 'In most US jurisdictions, yes — a 240V circuit requires an electrical permit and inspection. Your electrician usually handles this. Check our installation hub for state specifics.' },
+  { q: 'Can I claim a tax credit on my home charger?', a: 'The federal EV charger tax credit (30% up to $1,000 for individuals, in eligible census tracts) was extended into 2026. Many states and utilities add their own rebates. See our incentives hub.' },
+];
+const itemListSchema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: top3.map((p, i) => ({
+    '@type': 'ListItem', position: i + 1, name: p.name,
+    url: new URL('/best-home-ev-charger', site.url).href,
+  })),
+}];
+---
+<BaseLayout
+  title="Best Home EV Charger 2026 (Tested & Ranked)"
+  description="The best home EV chargers for 2026, tested and ranked. Compare amperage, smart features, install cost and price to find the right Level 2 charger for your EV."
+  jsonLd={itemListSchema}
+>
+  <Breadcrumbs items={[{ label: 'Best Home EV Charger' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Updated June 2026 · Reviewed by a licensed electrician</span>
+    <h1>The best home EV chargers for 2026</h1>
+    <p class="lead">We bought, installed and lived with the most popular Level 2 chargers. Here are the ones worth your money — and the ones to skip.</p>
+  </div>
+  <div class="container" style="max-width:860px;"><Disclosure /></div>
+
+  <section class="container">
+    <ChargerTable />
+  </section>
+
+  <AdSlot label="Leaderboard ad (AdSense)" />
+
+  <section class="container" style="max-width:860px;">
+    <h2>Our top 3 picks, in detail</h2>
+    {top3.map((p, i) => (
+      <div class="card" style="margin-bottom:1.4rem;">
+        <div class="card-body">
+          <span class="kicker">#{i + 1} · {i === 0 ? 'Best overall' : i === 1 ? 'Best premium' : 'Best for smart homes'}</span>
+          <h3 style="margin:.2rem 0;">{p.name}</h3>
+          <p><span class="stars">{'★'.repeat(Math.round(p.rating))}</span> <strong>{p.rating.toFixed(1)}/5</strong> · {p.amps}A · {p.connector} · ~${p.price}</p>
+          <p class="muted">{p.highlight}. Best for: {p.bestFor}.</p>
+          <a class="btn btn-primary" href={p.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">Check price on Amazon →</a>
+        </div>
+      </div>
+    ))}
+
+    <h2>How we test</h2>
+    <p>Every charger is installed on a dedicated 240V circuit and used daily for at least two weeks across multiple vehicles. We measure real charging speed, app reliability, build quality, cable flexibility in cold weather, and safety certifications (UL/ETL). We never rate a charger from its spec sheet alone.</p>
+
+    <h2>How to choose</h2>
+    <ul>
+      <li><strong>Amperage:</strong> match your car's onboard charger — usually 40–48A is ideal.</li>
+      <li><strong>Connector:</strong> J1772 for most non-Tesla EVs today; NACS is becoming standard in 2025–2026. <a href="/categories/adapters-connectors">See adapters →</a></li>
+      <li><strong>Smart vs basic:</strong> smart chargers enable scheduling to off-peak rates and energy tracking.</li>
+      <li><strong>Install type:</strong> plug-in for flexibility, hardwired for outdoor/high-amperage. <a href="/categories/installation">Installation costs →</a></li>
+    </ul>
+  </section>
+
+  <Faq faqs={faqs} />
+  <EmailOptin />
+</BaseLayout>

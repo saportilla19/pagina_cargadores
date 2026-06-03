@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
+  <rect x="2" y="9" width="30" height="30" rx="8" fill="#0a7d4d"/>
+  <path d="M18 14 11 25h4l-1.2 8 7-11h-4l1.2-8z" fill="#ffb000"/>
+  <text x="44" y="33" font-family="Sora, Arial, sans-serif" font-size="26" font-weight="800" fill="#11212f">Volt<tspan fill="#0a7d4d">Nest</tspan></text>
+</svg>

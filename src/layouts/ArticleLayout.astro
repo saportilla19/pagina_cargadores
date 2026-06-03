@@ -1,0 +1,129 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Disclosure from '@components/Disclosure.astro';
+import AdSlot from '@components/AdSlot.astro';
+import Faq from '@components/Faq.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+import { site } from '@data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  author?: string;
+  image?: string;
+  keyword?: string;
+  faqs?: { q: string; a: string }[];
+  breadcrumbs: { label: string; href?: string }[];
+  kicker?: string;
+  // review extras
+  review?: {
+    productName: string;
+    brand: string;
+    rating: number;
+    price?: number;
+    pros?: string[];
+    cons?: string[];
+    affiliateUrl?: string;
+  };
+}
+const {
+  title, description, pubDate, updatedDate, author = site.author.name,
+  image, faqs = [], breadcrumbs, kicker, review,
+} = Astro.props as Props;
+
+const articleSchema: Record<string, any> = {
+  '@context': 'https://schema.org',
+  '@type': review ? 'Review' : 'Article',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: { '@type': 'Organization', name: author },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    logo: { '@type': 'ImageObject', url: new URL('/logo.svg', site.url).href },
+  },
+  image: image ? new URL(image, site.url).href : undefined,
+  mainEntityOfPage: new URL(Astro.url.pathname, site.url).href,
+};
+
+if (review) {
+  articleSchema.itemReviewed = {
+    '@type': 'Product',
+    name: review.productName,
+    brand: { '@type': 'Brand', name: review.brand },
+    ...(review.price ? { offers: { '@type': 'Offer', price: review.price, priceCurrency: 'USD' } } : {}),
+  };
+  articleSchema.reviewRating = {
+    '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 0,
+  };
+}
+
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  type="article"
+  publishedTime={pubDate.toISOString()}
+  modifiedTime={(updatedDate ?? pubDate).toISOString()}
+  jsonLd={[articleSchema]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+  <article class="container">
+    <header style="max-width:760px;margin:0 auto 1.5rem;">
+      {kicker && <span class="eyebrow">{kicker}</span>}
+      <h1 style="margin:.3rem 0 .6rem;">{title}</h1>
+      <p class="lead muted" style="font-size:1.15rem;">{description}</p>
+      <div class="flex" style="font-size:.86rem;color:var(--c-ink-soft);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);padding:.7rem 0;margin-top:1rem;">
+        <span>By <strong>{author}</strong></span>
+        <span>·</span>
+        <span>Published {fmt(pubDate)}</span>
+        {updatedDate && (<><span>·</span><span>Updated {fmt(updatedDate)}</span></>)}
+      </div>
+    </header>
+
+    <div style="max-width:760px;margin:0 auto;">
+      <Disclosure />
+    </div>
+
+    {review && (
+      <aside style="max-width:760px;margin:0 auto 1.5rem;" class="card">
+        <div class="card-body">
+          <span class="kicker">Verdict · {review.brand}</span>
+          <h2 class="mt-0" style="margin:0;border:0;padding:0;">{review.productName}</h2>
+          <p><span class="stars">{'★'.repeat(Math.round(review.rating))}{'☆'.repeat(5 - Math.round(review.rating))}</span> <strong>{review.rating.toFixed(1)}/5</strong> {review.price && <span class="muted">· ~${review.price}</span>}</p>
+          <div class="grid grid-2">
+            <div>
+              <strong style="color:var(--c-brand);">Pros</strong>
+              <ul>{(review.pros ?? []).map((p) => <li>{p}</li>)}</ul>
+            </div>
+            <div>
+              <strong style="color:var(--c-danger);">Cons</strong>
+              <ul>{(review.cons ?? []).map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </div>
+          {review.affiliateUrl && (
+            <a class="btn btn-primary" href={review.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">Check price →</a>
+          )}
+        </div>
+      </aside>
+    )}
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+
+  <div class="container" style="max-width:760px;">
+    <AdSlot label="In-article ad (AdSense)" />
+  </div>
+
+  <Faq faqs={faqs} />
+  <EmailOptin />
+</BaseLayout>

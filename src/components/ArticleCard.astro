@@ -1,0 +1,24 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  kicker?: string;
+  date?: Date;
+  badge?: string;
+}
+const { href, title, description, kicker, date, badge } = Astro.props as Props;
+const initials = title.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+---
+<article class="card">
+  <a href={href} class="thumb" aria-hidden="true" tabindex="-1">{initials}</a>
+  <div class="card-body">
+    {kicker && <span class="kicker">{kicker}</span>}
+    <h3><a href={href}>{title}</a></h3>
+    {description && <p>{description}</p>}
+    <div class="meta">
+      {badge && <span class="badge">{badge}</span>}
+      {date && <span> {date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { categories } from '@data/categories';
+---
+<BaseLayout
+  title="Categories — Home EV Charging Topics"
+  description="Browse every VoltNest topic hub: best chargers, chargers by car model, installation, incentives, adapters and accessories."
+>
+  <Breadcrumbs items={[{ label: 'Categories' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Topic hubs</span>
+    <h1>All categories</h1>
+    <p class="lead">Our content is organized into topic silos so you (and Google) can find exactly what you need.</p>
+  </div>
+  <div class="container">
+    <div class="grid grid-3">
+      {categories.map((c) => (
+        <a class="card" href={`/categories/${c.slug}`} style="text-decoration:none;">
+          <div class="card-body">
+            <span style="font-size:2rem;">{c.icon}</span>
+            <h3 style="margin:.3rem 0 0;">{c.title}</h3>
+            <p>{c.description}</p>
+            <span class="meta" style="color:var(--c-brand);font-weight:600;">Explore →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

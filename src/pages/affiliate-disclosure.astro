@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+---
+<BaseLayout title="Affiliate Disclosure" description="VoltNest's full affiliate disclosure, including our participation in the Amazon Associates Program and other affiliate networks.">
+  <Breadcrumbs items={[{ label: 'Affiliate Disclosure' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Legal</span>
+    <h1>Affiliate disclosure</h1>
+    <p class="muted">Last updated: June 2026</p>
+  </div>
+  <div class="container container-narrow prose">
+    <p>{site.name} is a reader-supported publication. To keep our content free, we participate in affiliate advertising programs, which means we may earn a commission when you click a link and make a purchase — at <strong>no additional cost to you</strong>.</p>
+    <h2>Amazon Associates</h2>
+    <p>{site.name} is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate we earn from qualifying purchases.</p>
+    <h2>Other affiliate partners</h2>
+    <p>We also partner with manufacturers and networks such as Impact, CJ Affiliate, ShareASale and direct brand programs (for example EV charger manufacturers and installation services). When these links result in a sale or qualified lead, we may receive compensation.</p>
+    <h2>Our promise</h2>
+    <p>Affiliate relationships never determine our rankings or opinions. We recommend products based on testing and research, and we frequently recommend lower-priced or non-affiliate options when they are the best choice. See our <a href="/editorial-policy">editorial policy</a>.</p>
+    <h2>Questions</h2>
+    <p>If anything here is unclear, <a href="/contact">contact us</a>.</p>
+    <p class="muted"><em>This page is a general template and not legal advice. Consult a qualified attorney to ensure compliance with the FTC and your local regulations.</em></p>
+  </div>
+</BaseLayout>

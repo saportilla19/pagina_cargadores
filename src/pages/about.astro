@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+---
+<BaseLayout title="About VoltNest" description="VoltNest is an independent, reader-supported guide to home EV charging, written by licensed electricians and daily EV drivers.">
+  <Breadcrumbs items={[{ label: 'About' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">About</span>
+    <h1>Why VoltNest exists</h1>
+  </div>
+  <div class="container container-narrow prose">
+    <p>Buying your first home EV charger is confusing. The advice online is either a thin spec roundup or a sales pitch from a brand. We built VoltNest to be the resource we wished existed when we charged our first EV in the garage.</p>
+    <h2>Who we are</h2>
+    <p>VoltNest is run by a small team of licensed electricians and long-time EV owners. We install chargers for a living and drive electric every day, so our recommendations come from real garages — not press releases.</p>
+    <h2>How we make money</h2>
+    <p>VoltNest is reader-supported. When you buy through our links we may earn a commission at no extra cost to you. We also run display advertising. Neither affects our rankings: brands cannot pay for a higher score, and we routinely recommend cheaper products when they win. Read our <a href="/editorial-policy">editorial policy</a> and <a href="/affiliate-disclosure">affiliate disclosure</a>.</p>
+    <h2>Our commitment to accuracy</h2>
+    <p>Every buying guide is reviewed by a licensed electrician, dated, and updated when products, prices, codes or incentives change. Found an error? <a href="/contact">Tell us</a> and we'll fix it fast.</p>
+  </div>
+</BaseLayout>

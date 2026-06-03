@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found" description="The page you were looking for doesn't exist." noindex={true}>
+  <section class="container text-center" style="padding:5rem 0;">
+    <span class="eyebrow">404</span>
+    <h1>This charger isn't plugged in.</h1>
+    <p class="muted">The page you were looking for doesn't exist or moved.</p>
+    <div class="flex" style="justify-content:center;margin-top:1.5rem;">
+      <a class="btn btn-primary" href="/">Back home</a>
+      <a class="btn btn-outline" href="/categories/best-chargers">Best chargers</a>
+      <a class="btn btn-outline" href="/blog">Blog</a>
+    </div>
+  </section>
+</BaseLayout>

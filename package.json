@@ -1,0 +1,22 @@
+{
+  "name": "voltnest",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "VoltNest - Home EV Charging niche affiliate site (Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "gen:articles": "node scripts/generate-articles.mjs",
+    "gen:calendar": "node scripts/generate-content-plan.mjs",
+    "links:internal": "node scripts/internal-links.mjs",
+    "prices:update": "node scripts/update-prices.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.6.1",
+    "@astrojs/sitemap": "^3.3.0",
+    "@astrojs/rss": "^4.0.11"
+  }
+}

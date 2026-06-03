@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout
+  title="Home EV Charging Blog"
+  description="News, how-tos and deep dives on charging your electric vehicle at home — chargers, installation, adapters, costs and incentives."
+>
+  <Breadcrumbs items={[{ label: 'Blog' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Blog</span>
+    <h1>Home EV charging, explained</h1>
+    <p class="lead">Practical, tested advice — from picking a Level 2 charger to claiming your rebate.</p>
+  </div>
+  <div class="container">
+    {posts.length === 0 ? (
+      <p class="muted">Articles are publishing soon. Check back shortly.</p>
+    ) : (
+      <div class="grid grid-3">
+        {posts.map((p) => (
+          <ArticleCard href={`/blog/${p.id}`} title={p.data.title} description={p.data.description} kicker={p.data.cluster ?? 'Article'} date={p.data.pubDate} />
+        ))}
+      </div>
+    )}
+    <AdSlot label="In-feed ad (AdSense)" />
+  </div>
+</BaseLayout>

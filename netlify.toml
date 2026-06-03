@@ -1,0 +1,28 @@
+# Netlify deploy config for the VoltNest Astro static site.
+# Connect this repo in Netlify and it will build automatically.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Security + caching headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Astro generates a custom 404 page at /404.html
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

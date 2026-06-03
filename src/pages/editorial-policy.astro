@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+---
+<BaseLayout title="Editorial Policy" description="How VoltNest researches, tests, reviews and updates its content — our standards for accuracy, independence and EEAT.">
+  <Breadcrumbs items={[{ label: 'Editorial Policy' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Trust</span>
+    <h1>Editorial policy</h1>
+  </div>
+  <div class="container container-narrow prose">
+    <h2>Independence</h2>
+    <p>Our rankings are editorially independent. Manufacturers and affiliate partners cannot buy a better rating, placement, or review. Sponsored content, if ever published, is clearly labeled as such.</p>
+    <h2>Testing &amp; sourcing</h2>
+    <p>We prioritize hands-on testing. Where we rely on manufacturer specs or third-party data, we cite the source. Charging speeds, install costs and incentives are verified against primary sources (manufacturer documentation, the IRS, state energy offices and utilities).</p>
+    <h2>Expert review</h2>
+    <p>Safety-sensitive and electrical content is reviewed by a licensed electrician before publication.</p>
+    <h2>Updates &amp; corrections</h2>
+    <p>Articles show a published and, where relevant, an "updated" date. We review evergreen guides at least every 6–12 months and immediately when codes, prices or incentives change. Corrections are made transparently.</p>
+    <h2>Author identity (EEAT)</h2>
+    <p>Each article lists its author and, for technical content, the reviewing electrician. Author bios describe relevant real-world experience.</p>
+  </div>
+</BaseLayout>

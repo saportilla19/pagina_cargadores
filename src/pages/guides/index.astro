@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout
+  title="Home EV Charging Buying Guides"
+  description="Step-by-step buying guides: choosing amperage, hardwired vs plug-in, installation, permits, and getting the most from your home charger."
+>
+  <Breadcrumbs items={[{ label: 'Buying Guides' }]} />
+  <div class="container page-head">
+    <span class="eyebrow">Buying guides</span>
+    <h1>Buying guides</h1>
+    <p class="lead">Everything you need to choose, install and optimize your home charging setup with confidence.</p>
+  </div>
+  <div class="container">
+    {guides.length === 0 ? (
+      <p class="muted">Guides are publishing soon.</p>
+    ) : (
+      <div class="grid grid-3">
+        {guides.map((g) => (
+          <ArticleCard href={`/guides/${g.id}`} title={g.data.title} description={g.data.description} kicker="Guide" date={g.data.pubDate} />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

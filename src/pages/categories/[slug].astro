@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import ChargerTable from '@components/ChargerTable.astro';
+import AdSlot from '@components/AdSlot.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+import { categories } from '@data/categories';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const blog = await getCollection('blog', ({ data }) => !data.draft);
+  const guides = await getCollection('guides', ({ data }) => !data.draft);
+  const reviews = await getCollection('reviews', ({ data }) => !data.draft);
+  const comparisons = await getCollection('comparisons', ({ data }) => !data.draft);
+
+  const all = [
+    ...blog.map((e) => ({ ...e, _type: 'blog' })),
+    ...guides.map((e) => ({ ...e, _type: 'guides' })),
+    ...reviews.map((e) => ({ ...e, _type: 'reviews' })),
+    ...comparisons.map((e) => ({ ...e, _type: 'comparisons' })),
+  ];
+
+  return categories.map((cat) => ({
+    params: { slug: cat.slug },
+    props: {
+      cat,
+      items: all
+        .filter((e) => (e.data as any).cluster === cat.slug)
+        .map((e) => ({
+          href: `/${e._type}/${e.id}`,
+          title: e.data.title,
+          description: e.data.description,
+          date: e.data.pubDate,
+          kicker: e._type === 'reviews' ? 'Review' : e._type === 'guides' ? 'Guide' : e._type === 'comparisons' ? 'Comparison' : 'Article',
+        })),
+    },
+  }));
+}
+
+const { cat, items } = Astro.props;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: cat.title,
+  description: cat.description,
+}];
+---
+<BaseLayout title={`${cat.title} — VoltNest`} description={cat.description} jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: 'Categories', href: '/categories' }, { label: cat.title }]} />
+  <div class="container page-head">
+    <span class="eyebrow">{cat.icon} Topic hub</span>
+    <h1>{cat.title}</h1>
+    <p class="lead">{cat.description}</p>
+  </div>
+
+  {cat.slug === 'best-chargers' && (
+    <section class="container section">
+      <h2 class="mt-0">Our current top picks</h2>
+      <ChargerTable />
+    </section>
+  )}
+
+  <div class="container">
+    {items.length === 0 ? (
+      <p class="muted">Fresh guides for this topic are publishing on the editorial calendar. Subscribe below to be notified.</p>
+    ) : (
+      <div class="grid grid-3">
+        {items.map((it) => (
+          <ArticleCard href={it.href} title={it.title} description={it.description} kicker={it.kicker} date={it.date} />
+        ))}
+      </div>
+    )}
+    <AdSlot label="In-content ad (AdSense)" />
+  </div>
+
+  <EmailOptin />
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { site } from '@data/site';
+---
+<BaseLayout title="Terms & Conditions" description="The terms and conditions governing your use of VoltNest.">
+  <Breadcrumbs items={[{ label: 'Terms & Conditions' }]} />
+  <div class="container container-narrow page-head">
+    <span class="eyebrow">Legal</span>
+    <h1>Terms &amp; conditions</h1>
+    <p class="muted">Last updated: June 2026</p>
+  </div>
+  <div class="container container-narrow prose">
+    <p>By accessing {site.domain} you agree to these Terms. If you do not agree, please do not use the site.</p>
+    <h2>Use of content</h2>
+    <p>Content is provided for general informational purposes only. You may share links to our pages, but you may not republish our content without permission.</p>
+    <h2>No professional advice</h2>
+    <p>Information on {site.name}, including electrical and installation guidance, is educational and not a substitute for advice from a licensed electrician or professional. Always follow local codes and hire qualified professionals for installation. We are not liable for damages arising from reliance on our content.</p>
+    <h2>Affiliate links &amp; third parties</h2>
+    <p>We link to third-party retailers and may earn commissions (see our <a href="/affiliate-disclosure">affiliate disclosure</a>). We are not responsible for third-party websites, products, prices or availability.</p>
+    <h2>Limitation of liability</h2>
+    <p>The site is provided "as is" without warranties of any kind. To the maximum extent permitted by law, we disclaim liability for any indirect or consequential damages.</p>
+    <h2>Changes</h2>
+    <p>We may update these Terms from time to time. Continued use after changes constitutes acceptance.</p>
+    <h2>Contact</h2>
+    <p>Questions? Email <a href="mailto:hello@voltnest.com">hello@voltnest.com</a>.</p>
+    <p class="muted"><em>This template is not legal advice. Consult an attorney to adapt it to your jurisdiction.</em></p>
+  </div>
+</BaseLayout>

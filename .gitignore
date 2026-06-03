@@ -1,0 +1,22 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# environment / secrets (Amazon PA-API keys, ESP keys, etc.)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.local
+.vscode/
+.idea/

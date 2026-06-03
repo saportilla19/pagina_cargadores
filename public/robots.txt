@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Block thin/utility endpoints from indexing if added later
+Disallow: /search
+Disallow: /go/
+
+Sitemap: https://www.voltnest.com/sitemap-index.xml

@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<ArticleLayout
+  title={d.title}
+  description={d.description}
+  pubDate={d.pubDate}
+  updatedDate={d.updatedDate}
+  author={d.author}
+  image={d.image}
+  keyword={d.keyword}
+  faqs={d.faqs}
+  kicker={d.cluster ?? 'Blog'}
+  breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: d.title }]}
+>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChargerTable from '@components/ChargerTable.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import AdSlot from '@components/AdSlot.astro';
+import EmailOptin from '@components/EmailOptin.astro';
+import { categories } from '@data/categories';
+import { site } from '@data/site';
+import { getCollection } from 'astro:content';
+
+const blog = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const guides = (await getCollection('guides', ({ data }) => !data.draft)).slice(0, 3);
+---
+<BaseLayout
+  title={`${site.name} — Home EV Charging Reviews, Guides & Calculators`}
+  description={site.description}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Independent · Tested · Updated 2026</span>
+      <h1>Charge your EV at home the smart way.</h1>
+      <p>Tested Level 2 charger reviews, the right pick for your exact car model, real installation costs and every rebate you can claim — without the sales pitch.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="/categories/best-chargers">See the best chargers →</a>
+        <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3);" href="/tools/charging-cost-calculator">Charging cost calculator</a>
+      </div>
+      <div class="trust-row">
+        <span><b>50+</b> chargers tested</span>
+        <span><b>300+</b> car models covered</span>
+        <span><b>50</b> states of incentive data</span>
+        <span><b>Licensed</b> electrician reviewed</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP PICKS TABLE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">2026 rankings</span>
+        <h2>Best home EV chargers right now</h2>
+        <p>Our current top picks across budget, power and features. Full methodology in each review.</p>
+      </div>
+      <ChargerTable limit={6} />
+      <p class="text-center"><a class="btn btn-outline" href="/categories/best-chargers">Read the full buying guide →</a></p>
+    </div>
+  </section>
+
+  <AdSlot label="Leaderboard ad (AdSense)" />
+
+  <!-- CATEGORIES / SILO -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Browse</span>
+        <h2>Everything about charging at home</h2>
+        <p>Six hubs, hundreds of guides. Start where you are in your EV journey.</p>
+      </div>
+      <div class="grid grid-3">
+        {categories.map((c) => (
+          <a class="card" href={`/categories/${c.slug}`} style="text-decoration:none;">
+            <div class="card-body">
+              <span style="font-size:2rem;">{c.icon}</span>
+              <h3 style="margin:.3rem 0 0;">{c.title}</h3>
+              <p>{c.description}</p>
+              <span class="meta" style="color:var(--c-brand);font-weight:600;">Explore →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS TEASER -->
+  <section class="section">
+    <div class="container">
+      <div class="card" style="background:linear-gradient(135deg,#e8f6ef,#e6efff);border:0;">
+        <div class="card-body" style="padding:2.4rem;">
+          <span class="eyebrow">Free tool</span>
+          <h2 class="mt-0" style="border:0;">How much does it cost to charge your EV at home?</h2>
+          <p class="muted" style="max-width:60ch;">Enter your battery size, local electricity rate and charging habits to see your real monthly cost — and how much you save vs. gas.</p>
+          <a class="btn btn-primary" href="/tools/charging-cost-calculator">Open the calculator →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST GUIDES -->
+  {guides.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Buying guides</span><h2>Plan your setup</h2></div>
+        <div class="grid grid-3">
+          {guides.map((g) => (
+            <ArticleCard href={`/guides/${g.id}`} title={g.data.title} description={g.data.description} kicker="Guide" date={g.data.pubDate} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- LATEST BLOG -->
+  {blog.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">From the blog</span><h2>Latest articles</h2></div>
+        <div class="grid grid-3">
+          {blog.map((b) => (
+            <ArticleCard href={`/blog/${b.id}`} title={b.data.title} description={b.data.description} kicker={b.data.cluster ?? 'Blog'} date={b.data.pubDate} />
+          ))}
+        </div>
+        <p class="text-center" style="margin-top:1.5rem;"><a class="btn btn-outline" href="/blog">View all articles →</a></p>
+      </div>
+    </section>
+  )}
+
+  <EmailOptin />
+</BaseLayout>
